@@ -1,0 +1,197 @@
+# Setting up *Google Workspace*
+
+Step by step: add each sending domain to your Google Workspace account, create its 2 mailboxes, and publish the DNS records in Cloudflare that let Gmail deliver and sign its email.
+
+## How it's set up
+
+Everything lives in **one Google Workspace account**, the one on your main domain. Each sending domain joins it as a **secondary domain** with its own 2 mailboxes.
+
+```mermaid
+flowchart LR
+    W["Google Workspace account on acme-outreach.com"] --> A["getacmeoutreach.com"]
+    W --> B["tryacmeoutreach.com and the other sending domains, 2 mailboxes each"]
+    A --> A1["sam@getacmeoutreach.com"]
+    A --> A2["alex@getacmeoutreach.com"]
+```
+
+Google offers two ways to add a domain, and only one fits outbound:
+
+- **Secondary domain:** the domain gets its own users, each with their own mailbox. This is the one to use.
+- **User alias domain:** existing users get a second address on the new domain, sharing one mailbox. Don't use this for sending domains: every domain would share the same mailboxes.
+
+## Before you start
+
+- **Super admin access** to the Google Workspace account.
+- **The sending domain active on Cloudflare.** See [Buying domains on Cloudflare](buying-domains.md) or [Adding an existing domain to Cloudflare](adding-domains.md).
+- **Names for the 2 mailboxes** on each domain. Why 2: see [How many to buy](choosing-domains.md#how-many-to-buy).
+- **Budget for the licenses.** Every user on a secondary domain is a paid Workspace license. On the Flexible plan, adding users raises the monthly bill automatically.
+- **About 3 to 5 days.** Most steps take minutes, but Google asks you to wait between some of them:
+
+| After | Wait |
+| --- | --- |
+| Adding the verification record | Up to 72 hours for Google to confirm the domain |
+| Adding the MX record and activating Gmail | Up to 72 hours |
+| Creating a user | Up to 24 hours before every Google service works for them |
+| Activating Gmail | 24 to 72 hours before Google gives you the DKIM key |
+| Turning on DKIM | Up to 48 hours before signing works |
+| Setting up SPF and DKIM | 48 hours before adding DMARC |
+
+Most of the time it's much faster. These are Google's upper limits.
+
+> **Tip:** do steps 1 to 5 for every sending domain in one sitting, then come back for DKIM and DMARC a few days later. The waits overlap and the whole batch is done in one go.
+
+## Step 1: Add the sending domain
+
+1. Sign in to the Google Admin console and go to **Menu**, **Account**, **Domains**, **Manage domains**.
+2. Select **Add a domain**.
+3. Enter the sending domain, for example `getacmeoutreach.com`.
+4. Choose **Secondary domain**.
+5. Select **Add domain & start verification**.
+
+## Step 2: Verify the domain
+
+Google needs proof that you own the domain: a [TXT record](glossary.md#txt-record) with a code it gives you.
+
+1. In the Admin console, select **Verify domain**. Choose Cloudflare if it's in the list of domain hosts, otherwise **My domain uses a different host**.
+2. Copy the **TXT record** value. It starts with `google-site-verification=`.
+3. In Cloudflare, open the domain, go to the **DNS Records** page and select **Add record**:
+
+| Field | Enter |
+| --- | --- |
+| Type | `TXT` |
+| Name | `@` |
+| Content | The `google-site-verification=...` value you copied |
+| TTL | Auto |
+
+4. Select **Save**.
+5. Back in the Admin console, select **Confirm**.
+
+It can take up to 72 hours for Google to see the record, though it's usually minutes. Leave the record in place afterwards.
+
+## Step 3: Add the MX record and activate Gmail
+
+The [MX record](glossary.md#mx-record) tells other mail servers to deliver this domain's email to Gmail.
+
+1. In Cloudflare, on the domain's **DNS Records** page, delete any MX records already there. They're left over from parking or another email service.
+2. Select **Add record**:
+
+| Field | Enter |
+| --- | --- |
+| Type | `MX` |
+| Name | `@` |
+| Mail server | `smtp.google.com` |
+| Priority | `1` |
+| TTL | Auto |
+
+3. Select **Save**.
+4. In the Admin console, go back to **Manage domains**, find the domain and select **Activate Gmail**.
+
+Gmail can take up to 72 hours to start receiving for the domain.
+
+## Step 4: Create the 2 mailboxes
+
+1. In the Admin console, go to **Menu**, **Directory**, **Users** and select **Add new user**.
+2. Enter the first and last name.
+3. Under **Primary email**, type the username, then select the arrow next to `@` and choose the sending domain, for example `getacmeoutreach.com`.
+4. Choose a password option.
+5. Select **Add new user**, then **Copy password** or **Preview and send** to share the sign-in details, and **Done**.
+6. Repeat for the second mailbox.
+
+New users can take up to 24 hours before every Google service works for them.
+
+## Step 5: Add the SPF record
+
+[SPF](glossary.md#spf) lists the servers allowed to send for the domain. In Cloudflare, add:
+
+| Field | Enter |
+| --- | --- |
+| Type | `TXT` |
+| Name | `@` |
+| Content | `v=spf1 include:_spf.google.com ~all` |
+| TTL | Auto |
+
+> **Watch out:** a domain gets exactly one SPF record. The Google verification record from step 2 is also a TXT on `@`, and that's fine: only records starting with `v=spf1` count. If a `v=spf1` record already exists, edit it to add `include:_spf.google.com` instead of adding a second one.
+
+## Step 6: Turn on DKIM
+
+[DKIM](glossary.md#dkim) signs every email so receivers can tell it really came from the domain. Google only hands out the key 24 to 72 hours after Gmail is activated for the domain, so this step usually happens on a later day.
+
+1. In the Admin console, go to **Menu**, **Apps**, **Google Workspace**, **Gmail**, **Authenticate email**.
+2. Under **Selected domain**, choose the sending domain.
+3. Select **Generate new record**, choose **2048** as the key length and keep the prefix selector as `google`.
+4. Select **Generate**. Don't select **Start authentication** yet.
+5. In Cloudflare, add the key Google shows:
+
+| Field | Enter |
+| --- | --- |
+| Type | `TXT` |
+| Name | `google._domainkey` |
+| Content | The value Google shows, starting `v=DKIM1; k=rsa; p=`, pasted as one line |
+| TTL | Auto |
+
+6. Back in the Admin console, select **Start authentication**.
+
+Signing can take up to 48 hours to start working. Each domain needs its own key: repeat this step for every sending domain, switching **Selected domain** each time.
+
+> **Watch out:** select **Start authentication** only after the record is saved in Cloudflare. Until you select it, Gmail doesn't sign anything, even with the record in place.
+
+## Step 7: Add the DMARC record
+
+[DMARC](glossary.md#dmarc) tells receivers what to do with email that fails SPF and DKIM. Google asks you to wait 48 hours after setting up SPF and DKIM before adding it.
+
+In Cloudflare, add:
+
+| Field | Enter |
+| --- | --- |
+| Type | `TXT` |
+| Name | `_dmarc` |
+| Content | `v=DMARC1; p=none; rua=mailto:dmarc@getacmeoutreach.com` |
+| TTL | Auto |
+
+`p=none` means failing email is still delivered, and you get reports about it. That's the right start: move to `quarantine` and then `reject` once the reports look clean.
+
+`rua` is where the daily reports go. Google recommends a dedicated address, not someone's own inbox. A free [alias](glossary.md#alias) like `dmarc@` on one of the domain's mailboxes works. Sending reports to an address on another domain needs an extra record on that domain, so keep it on the same domain for now.
+
+## Step 8: Check everything
+
+Look up each record from your computer. On a Mac, open Terminal and run these one at a time (on Windows, use `nslookup -type=mx getacmeoutreach.com 1.1.1.1` and so on):
+
+```bash
+dig mx getacmeoutreach.com @1.1.1.1 +short
+dig txt getacmeoutreach.com @1.1.1.1 +short
+dig txt google._domainkey.getacmeoutreach.com @1.1.1.1 +short
+dig txt _dmarc.getacmeoutreach.com @1.1.1.1 +short
+```
+
+Each answer should match what you added:
+
+| Lookup | Expect |
+| --- | --- |
+| `mx` | `1 smtp.google.com.` and nothing else |
+| `txt` on the domain | The `google-site-verification=...` record and one `v=spf1 include:_spf.google.com ~all` |
+| `txt` on `google._domainkey` | `v=DKIM1; k=rsa; p=...` |
+| `txt` on `_dmarc` | `v=DMARC1; p=none; ...` |
+
+If you'd rather not use the terminal, Google's [Admin Toolbox Dig](https://toolbox.googleapps.com/apps/dig/) runs the same lookups in the browser, and [Check MX](https://toolbox.googleapps.com/apps/checkmx/) checks the MX and SPF setup for you.
+
+## Checklist
+
+For each sending domain:
+
+- [ ] Added as a **secondary domain** in Google Workspace
+- [ ] Verified with the TXT record
+- [ ] Only one MX record: `smtp.google.com`, priority 1
+- [ ] Gmail activated
+- [ ] 2 mailboxes created
+- [ ] One SPF record with `include:_spf.google.com`
+- [ ] DKIM record added and **Start authentication** selected
+- [ ] DMARC record added, starting at `p=none`
+- [ ] All four lookups match
+
+**Previous:** [Adding an existing domain to Cloudflare](adding-domains.md)
+
+**Next:** Setting up redirects on Cloudflare (coming soon)
+
+---
+
+Steps checked on 16 Dec 2026 against Google's Workspace Admin Help ([Add a secondary domain](https://knowledge.workspace.google.com/admin/domains/add-a-user-alias-domain-or-secondary-domain), [Verify with a TXT record](https://knowledge.workspace.google.com/admin/domains/verify-your-domain-with-a-txt-record), [MX records](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [Add a user](https://knowledge.workspace.google.com/admin/users/add-an-account-for-a-new-user), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim), [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc)) and Cloudflare's [Create DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/).

@@ -126,7 +126,7 @@ dig mx getacmeoutreach.com @1.1.1.1 +short
 
 **Previous:** [Buying domains on Cloudflare](buying-domains.md)
 
-**Next:** Setting up Google Workspace (coming soon)
+**Next:** [Setting up Google Workspace](google-workspace.md)
 
 ---
 
