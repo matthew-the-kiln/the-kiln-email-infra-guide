@@ -464,12 +464,12 @@ a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---- Tabs (pick your sending tool) ---- */
-.tabs { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; scroll-margin-top: 16px; }
-.tabs-label { margin-bottom: 10px; }
+.tab-picker { margin-top: 28px; display: grid; gap: 10px; justify-items: start; scroll-margin-top: 16px; }
+.tabs { display: grid; grid-template-columns: minmax(0, 1fr); }
 .tab-list {
   display: flex; flex-wrap: wrap; gap: 4px; padding: 4px;
   background: var(--kiln-paper-raised); border: 1px solid var(--kiln-line); border-radius: calc(var(--kiln-radius) + 4px);
-  justify-self: start; max-width: 100%;
+  max-width: 100%;
 }
 .tab {
   font: inherit; font-size: 15px; font-weight: 600; color: var(--kiln-muted);
@@ -481,4 +481,4 @@ a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
 .tab:focus-visible { outline-offset: 2px; }
 .tab-panel { padding-top: 4px; scroll-margin-top: 16px; min-width: 0; }
 .tab-panel:focus-visible { outline-offset: 4px; }
-.tab-panel > :first-child { margin-top: 18px; }
+.tab-panel > :first-child { margin-top: 16px; }

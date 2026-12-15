@@ -54,7 +54,7 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `## Step 1: Search for the domain` | A numbered step, listed in "On this page" |
 | `> **Tip:** ...` or `> **Our take:** ...` | A teal tip box |
 | `> **Watch out:** ...` or `> **Common mistake:** ...` | An amber warning box |
-| `<!-- tabs -->`, then `### Instantly`, `### Apollo`... then `<!-- /tabs -->` | Tabs: the reader picks one section. Several tab groups on a page stay in step, the choice is remembered, and `#apollo` opens that tab. On GitHub the sections read one after another. |
+| `<!-- tabs -->`, then `### Instantly`, `### Apollo`... then `<!-- /tabs -->` | Tool-specific parts. One picker per page (placed at `<!-- tab-picker -->`, or before the first tabbed part) switches every one of them at once. The choice is remembered, and `#apollo` selects that tool. On GitHub the sections read one after another. |
 | `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
 | Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
 | `> **Unverified:** ...` | An amber box on the page, and an "Unverified" badge on the home page card. Use it for guides nobody has run end to end yet. |

@@ -21,6 +21,8 @@ Two things are true in all three tools:
 - **A browser that allows pop-ups** from the tool. A private window helps when switching between mailboxes, because it doesn't remember the last Google account.
 - **A plan with room for the mailboxes.** Plans limit how many you can connect: Instantly's free trial allows 2, and Apollo's limits depend on the plan.
 
+<!-- tab-picker -->
+
 ## Step 1: Allow the tool in Google Workspace
 
 Do this once for the whole Workspace account, not per mailbox.

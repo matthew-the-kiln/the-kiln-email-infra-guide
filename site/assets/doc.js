@@ -116,7 +116,7 @@ try {
   const scrollToHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
-    const target = tabs.selectFromHash(id)?.closest(".tabs") ?? document.getElementById(id);
+    const target = tabs.selectFromHash(id) ?? document.getElementById(id);
     target?.scrollIntoView({ block: "start" });
   };
   scrollToHash();

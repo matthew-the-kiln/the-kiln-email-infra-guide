@@ -1,5 +1,8 @@
-// Turns a marked part of a guide into tabs, one per ### section:
+// One picker per page that switches every tabbed part of a guide.
 //
+//   <!-- tab-picker -->        where the picker goes (optional; defaults to
+//                              just before the first tabbed part)
+//   ...
 //   <!-- tabs -->
 //   ### Instantly
 //   ...
@@ -7,9 +10,11 @@
 //   ...
 //   <!-- /tabs -->
 //
-// The comments are invisible on GitHub, so there the sections simply read one
-// after another. On the site the reader picks a tab; the choice is remembered
-// (localStorage) and a link like #apollo opens that tab.
+// Every <!-- tabs --> block becomes a set of panels with no buttons of its
+// own; the single picker shows the chosen tool's panel in all of them. The
+// comments are invisible on GitHub, so there the sections simply read one
+// after another. The choice is remembered (localStorage) and a link like
+// #apollo selects that tool.
 
 const STORAGE_KEY = "kiln-guide-tab";
 
@@ -18,11 +23,8 @@ const isMarker = (node, text) => node.nodeType === Node.COMMENT_NODE && node.tex
 const slug = (name) => name.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
 
 export function buildTabs(root) {
-  const groups = [];
-  // Several tab groups on one page stay in step: picking Apollo in one picks it in all.
-  const syncAll = (name, source) => {
-    for (const g of groups) if (g !== source) g.select(name, { save: false });
-  };
+  // 1. Turn each <!-- tabs --> block into panels, keyed by section name.
+  const panels = []; // { name, panel }
   for (const start of [...root.childNodes].filter((n) => isMarker(n, "tabs"))) {
     const nodes = [];
     let node = start.nextSibling;
@@ -30,88 +32,57 @@ export function buildTabs(root) {
       nodes.push(node);
       node = node.nextSibling;
     }
-    const end = node;
-    groups.push(makeTabs(start, nodes, end, groups.length, syncAll));
+    panels.push(...makePanels(start, nodes, node));
   }
-  return {
-    // Selects the tab whose section id matches the hash. Returns its panel.
-    selectFromHash(hash) {
-      for (const g of groups) {
-        const panel = g.select(hash, { save: false });
-        if (panel) {
-          syncAll(panel.dataset.tabName, g);
-          return panel;
-        }
-      }
-      return null;
-    },
-  };
-}
+  const names = [...new Set(panels.map((p) => p.name))];
+  if (!names.length) return { selectFromHash: () => null };
 
-function makeTabs(start, nodes, end, index, syncAll) {
-  // Split the nodes into sections at each <h3>.
-  const sections = [];
-  for (const node of nodes) {
-    if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "H3") sections.push({ heading: node, content: [] });
-    else if (sections.length) sections.at(-1).content.push(node);
-  }
-
-  const wrap = document.createElement("div");
-  wrap.className = "tabs";
-  const label = Object.assign(document.createElement("span"), { className: "kiln-kicker tabs-label", textContent: "Pick your sending tool" });
-  label.id = `tabs-${index}-label`;
+  // 2. One picker, at <!-- tab-picker --> or before the first tabbed part.
+  const picker = document.createElement("div");
+  picker.className = "tab-picker";
+  const label = Object.assign(document.createElement("span"), { className: "kiln-kicker tabs-label", id: "tab-picker-label", textContent: "Pick your sending tool" });
   const list = document.createElement("div");
   list.className = "tab-list";
   list.setAttribute("role", "tablist");
   list.setAttribute("aria-labelledby", label.id);
-  wrap.append(label, list);
+  picker.append(label, list);
 
-  const tabs = sections.map(({ heading, content }) => {
-    const id = heading.id;
-    const tab = Object.assign(document.createElement("button"), { type: "button", className: "tab", id: `${id}-tab`, textContent: heading.textContent });
+  const tabs = names.map((name) => {
+    const tab = Object.assign(document.createElement("button"), { type: "button", className: "tab", id: `tab-${slug(name)}`, textContent: name });
     tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", id);
-    const panel = document.createElement("div");
-    panel.className = "tab-panel";
-    panel.id = id; // keeps #instantly-style links working
-    panel.setAttribute("role", "tabpanel");
-    panel.dataset.tabName = heading.textContent.trim();
-    panel.setAttribute("aria-labelledby", tab.id);
-    panel.tabIndex = 0;
-    panel.append(...content);
+    const mine = panels.filter((p) => p.name === name);
+    tab.setAttribute("aria-controls", mine.map((p) => p.panel.id).join(" "));
+    for (const p of mine) p.panel.setAttribute("aria-labelledby", tab.id);
     list.append(tab);
-    wrap.append(panel);
-    return { id, name: heading.textContent.trim(), tab, panel };
+    return { name, tab, panels: mine.map((p) => p.panel) };
   });
 
-  // Remove what's left between the markers (the start marker, the ### headings
-  // and stray whitespace). Section content has already moved into the panels.
-  start.remove();
-  for (const node of nodes) if (!wrap.contains(node)) node.remove();
-  end?.replaceWith(wrap);
+  const spot = [...root.childNodes].find((n) => isMarker(n, "tab-picker"));
+  if (spot) spot.replaceWith(picker);
+  else panels[0].panel.closest(".tabs").before(picker);
 
-  function select(idOrName, { save = true, focus = false } = {}) {
-    const key = (idOrName ?? "").toLowerCase();
-    const chosen = tabs.find((t) => t.id === key || t.name.toLowerCase() === key || slug(t.name) === key);
+  // 3. Selecting a tool shows its panel in every tabbed part.
+  function select(key, { save = true, focus = false } = {}) {
+    const k = (key ?? "").toLowerCase();
+    const chosen = tabs.find((t) => t.name.toLowerCase() === k || slug(t.name) === k || t.panels.some((p) => p.id === k));
     if (!chosen) return null;
     for (const t of tabs) {
       const on = t === chosen;
       t.tab.setAttribute("aria-selected", String(on));
       t.tab.tabIndex = on ? 0 : -1;
-      t.panel.hidden = !on;
+      for (const p of t.panels) p.hidden = !on;
     }
     if (save) {
       try { localStorage.setItem(STORAGE_KEY, chosen.name); } catch {}
       history.replaceState(null, "", `#${slug(chosen.name)}`);
-      syncAll(chosen.name, api);
     }
     if (focus) chosen.tab.focus();
-    return chosen.panel;
+    return chosen;
   }
 
   list.addEventListener("click", (e) => {
     const tab = e.target.closest("[role=tab]");
-    if (tab) select(tab.getAttribute("aria-controls"));
+    if (tab) select(tab.textContent);
   });
   list.addEventListener("keydown", (e) => {
     const i = tabs.findIndex((t) => t.tab === document.activeElement);
@@ -119,13 +90,45 @@ function makeTabs(start, nodes, end, index, syncAll) {
     const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
     if (next === undefined) return;
     e.preventDefault();
-    select(tabs[(next + tabs.length) % tabs.length].id, { focus: true });
+    select(tabs[(next + tabs.length) % tabs.length].name, { focus: true });
   });
 
-  const api = { select };
   let saved = null;
   try { saved = localStorage.getItem(STORAGE_KEY); } catch {}
-  if (!select(saved, { save: false })) select(tabs[0]?.id, { save: false });
+  if (!select(saved, { save: false })) select(tabs[0].name, { save: false });
 
-  return api;
+  return {
+    // A hash naming a tool (#apollo) selects it. Returns the picker to scroll to.
+    selectFromHash(hash) {
+      return select(hash, { save: false }) ? picker : null;
+    },
+  };
+}
+
+// Splits the nodes between the markers into one panel per ### section.
+function makePanels(start, nodes, end) {
+  const wrap = document.createElement("div");
+  wrap.className = "tabs";
+  const out = [];
+  let current = null;
+  for (const node of nodes) {
+    if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "H3") {
+      const panel = document.createElement("div");
+      panel.className = "tab-panel";
+      panel.id = node.id; // GitHub-style id of the ### heading
+      panel.setAttribute("role", "tabpanel");
+      panel.tabIndex = 0;
+      wrap.append(panel);
+      current = panel;
+      out.push({ name: node.textContent.trim(), panel });
+    } else if (current) {
+      current.append(node);
+    }
+  }
+  // Remove what's left between the markers: the start marker, the ### headings
+  // and stray whitespace. Section content has already moved into the panels.
+  start.remove();
+  for (const node of nodes) if (!wrap.contains(node)) node.remove();
+  end?.replaceWith(wrap);
+  return out;
 }
