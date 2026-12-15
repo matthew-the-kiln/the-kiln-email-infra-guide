@@ -10,6 +10,7 @@ Read them in this order:
 
 1. [Choosing sending domains](docs/choosing-domains.md): what to name the domains you send cold email from, and which ending to buy
 2. [Buying domains on Cloudflare](docs/buying-domains.md): registering them, step by step
+3. [Adding an existing domain to Cloudflare](docs/adding-domains.md): moving the DNS of a domain bought elsewhere, like GoDaddy, to Cloudflare
 
 And for reference:
 

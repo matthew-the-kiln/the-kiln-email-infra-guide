@@ -82,7 +82,7 @@ Keep one list of every sending domain, so renewals and retirements don't surpris
 
 **Previous:** [Choosing sending domains](choosing-domains.md)
 
-**Next:** Setting up DNS records (coming soon)
+**Next:** [Adding an existing domain to Cloudflare](adding-domains.md), for domains bought somewhere else
 
 ---
 
