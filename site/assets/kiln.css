@@ -198,6 +198,22 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 .row { min-width: 0; }
 .row { scroll-margin-top: 16px; }
 .row.is-open { border-color: rgb(from var(--kiln-ink) r g b / 0.3); }
+/* Deep-linked row (#spf from another page or link): teal highlight that fades out. */
+@keyframes row-flash {
+  0%, 35% {
+    background: var(--status-pass-bg);
+    border-color: var(--status-pass-line);
+    box-shadow: 0 0 0 4px rgb(from var(--status-pass-line) r g b / 0.2);
+  }
+  100% {
+    background: var(--kiln-paper-raised);
+    border-color: var(--kiln-line);
+    box-shadow: 0 0 0 4px rgb(from var(--status-pass-line) r g b / 0);
+  }
+}
+.row.is-flash { animation: row-flash 2.6s ease-out; }
+/* Reduced motion: hold the highlight, then drop it, with no fade. */
+@media (prefers-reduced-motion: reduce) { .row.is-flash { animation-timing-function: steps(1, end); } }
 .row-heading { font: inherit; letter-spacing: normal; line-height: inherit; }
 .row-head {
   display: flex; gap: 16px; align-items: flex-start; justify-content: space-between;

@@ -93,6 +93,15 @@ export function createAccordion(groups) {
     }
     setOpen(id, true);
     r.article.scrollIntoView({ block: "start" });
+    flash(r.article);
+  }
+
+  // A short highlight that fades, so the row you were sent to is easy to spot.
+  function flash(article) {
+    article.classList.remove("is-flash");
+    void article.offsetWidth; // restart the animation if the same row is linked twice
+    article.classList.add("is-flash");
+    article.addEventListener("animationend", () => article.classList.remove("is-flash"), { once: true });
   }
   window.addEventListener("hashchange", openFromHash);
 
