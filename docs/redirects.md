@@ -2,8 +2,6 @@
 
 Step by step: send anyone who visits a sending domain to your main website, for every sending domain at once, with Cloudflare's Bulk Redirects.
 
-> **Unverified:** these steps come from Cloudflare's docs and haven't been run end to end by the team yet. Step 5 is the real check: if the test doesn't show what it describes, flag it.
-
 ## Why redirect, and why in bulk
 
 Prospects who get a cold email often look up the sender's domain. If getacmeoutreach.com shows an error or a parked page, it looks fake. Redirecting it to acme-outreach.com, the main website, shows a real company instead.
@@ -42,38 +40,49 @@ A redirect only runs on visits that go through Cloudflare's proxy. A sending dom
 
 > **Watch out:** leave the email records alone. MX and TXT records can't be proxied and aren't affected. If the domain has other records that must not redirect, like a sending tool's tracking domain, keep those **DNS only** (grey cloud): redirects never see DNS-only traffic.
 
-## Step 2: Write the redirect list
+## Step 2: Decide the redirect settings
 
-Make one line per sending domain, in this format:
+Every sending domain gets the same redirect. Whichever way you add them in step 3, these are the settings:
 
-```text
-getacmeoutreach.com/,https://acme-outreach.com/,301,FALSE,TRUE,TRUE,FALSE
-tryacmeoutreach.com/,https://acme-outreach.com/,301,FALSE,TRUE,TRUE,FALSE
-```
-
-Save it as a `.csv` file, for example `sending-domain-redirects.csv`. Don't add a header row: Cloudflare rejects files that have one.
-
-Each line reads as:
-
-| Part | Value | Meaning |
+| Setting | Value | Meaning |
 | --- | --- | --- |
-| Source | `getacmeoutreach.com/` | The sending domain. No `https://`, so it covers both http and https. |
-| Target | `https://acme-outreach.com/` | Where visitors end up |
+| Source URL | `getacmeoutreach.com/` | The sending domain. No `https://`, so it covers both http and https. |
+| Target URL | `https://acme-outreach.com/` | Where visitors end up |
 | Status | `301` | A permanent redirect |
-| Preserve query string | `FALSE` | Drop anything after `?` in the visited address |
-| Include subdomains | `TRUE` | Also redirect `www.getacmeoutreach.com` and any other proxied subdomain |
-| Subpath matching | `TRUE` | Also redirect every page, like `getacmeoutreach.com/pricing` |
-| Preserve path suffix | `FALSE` | Send every page to the homepage, not to the same page on the main site |
+| Preserve query string | Off | Drop anything after `?` in the visited address |
+| Include subdomains | On | Also redirect `www.getacmeoutreach.com` and any other proxied subdomain |
+| Subpath matching | On | Also redirect every page, like `getacmeoutreach.com/pricing` |
+| Preserve path suffix | Off | Send every page to the homepage, not to the same page on the main site |
 
 ## Step 3: Create the Bulk Redirect List
 
 1. In the Cloudflare dashboard, go to your account's **Bulk redirects** page.
 2. Under **Bulk Redirect Lists**, select **Create Bulk Redirect List**.
 3. Name it, for example `sending-domains`, add a description, and select **Next**.
-4. Upload the CSV from step 2.
+4. Add the redirects with a CSV file (option A) or by hand (option B).
 5. Check the redirects Cloudflare shows, select **Next**, then **Continue to Redirect Rules**.
 
-> **Tip:** with only a few domains, you can skip the CSV. Select **Or, manually add URL redirects**, enter the source, target and status, and set the same options under **Edit parameters**.
+### Option A: Upload a CSV
+
+Quickest for more than a few domains. Make one line per sending domain, with the settings from step 2 in this order: source, target, status, preserve query string, include subdomains, subpath matching, preserve path suffix.
+
+```text
+getacmeoutreach.com/,https://acme-outreach.com/,301,FALSE,TRUE,TRUE,FALSE
+tryacmeoutreach.com/,https://acme-outreach.com/,301,FALSE,TRUE,TRUE,FALSE
+```
+
+Save it as a `.csv` file, for example `sending-domain-redirects.csv`, and upload it when the list asks for redirects (step 3, item 4). Don't add a header row: Cloudflare's format doesn't allow one.
+
+### Option B: Add each redirect by hand
+
+Fine for a handful of domains. When the list asks for redirects (step 3, item 4):
+
+1. Select **Or, manually add URL redirects**.
+2. Enter the **Source URL** (`getacmeoutreach.com/`), the **Target URL** (`https://acme-outreach.com/`) and the **Status** (`301`).
+3. Open **Edit parameters** and set them as in step 2: **Include subdomains** and **Subpath matching** on, **Preserve query string** and **Preserve path suffix** off.
+4. Repeat for each sending domain.
+
+> **Watch out:** Preserve path suffix is on by default. Leave it on and `getacmeoutreach.com/pricing` goes to `acme-outreach.com/pricing`, which may not exist.
 
 ## Step 4: Create the Bulk Redirect Rule
 
@@ -107,7 +116,7 @@ Then make sure email wasn't touched: `dig mx getacmeoutreach.com @1.1.1.1 +short
 ## Adding a domain later
 
 1. Do step 1 for the new domain.
-2. On the **Bulk redirects** page, open the `sending-domains` list and add one redirect with the same settings as the others.
+2. On the **Bulk redirects** page, open the `sending-domains` list and add one redirect by hand, with the settings from step 2.
 
 The rule already points at the list, so there's nothing else to change.
 
