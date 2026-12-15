@@ -74,7 +74,7 @@ Work it out from how much you'll send each day:
 domains = daily cold emails / (2 mailboxes per domain x emails per mailbox per day)
 ```
 
-We recommend **2 mailboxes per domain**, no more. Spreading mailboxes across more domains means one burned domain takes down fewer of them.
+Keep it to **2 mailboxes per domain**. Every mailbox on a domain shares that domain's reputation, so when one mailbox racks up spam complaints or bounces, the others on the same domain start landing in spam too. With 2 per domain, one bad mailbox can only drag down one other.
 
 For example, at 30 emails per mailbox a day, each domain carries 60 emails a day. Sending 450 a day then needs 8 domains (450 / 60 = 7.5, rounded up). The 30 is an example: the warm-up guide will set the real daily limit per mailbox.
 
