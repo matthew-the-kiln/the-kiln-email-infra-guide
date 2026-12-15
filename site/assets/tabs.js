@@ -18,6 +18,9 @@
 
 const STORAGE_KEY = "kiln-guide-tab";
 
+const CHECK =
+  '<svg class="tab-check" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5 L 8.2 14.5 L 16 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 const isMarker = (node, text) => node.nodeType === Node.COMMENT_NODE && node.textContent.trim().toLowerCase() === text;
 
 const slug = (name) => name.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
@@ -39,20 +42,27 @@ export function buildTabs(root) {
 
   // 2. One picker, at <!-- tab-picker --> or before the first tabbed part.
   const picker = document.createElement("div");
-  picker.className = "tab-picker";
-  const label = Object.assign(document.createElement("span"), { className: "kiln-kicker tabs-label", id: "tab-picker-label", textContent: "Pick your sending tool" });
+  picker.className = "tab-picker kiln-card";
+  const label = Object.assign(document.createElement("span"), { className: "tab-picker-title", id: "tab-picker-label", textContent: "Pick your sending tool" });
+  const hint = Object.assign(document.createElement("p"), { className: "tab-picker-hint", textContent: "Every step below changes to match your pick." });
   const list = document.createElement("div");
   list.className = "tab-list";
   list.setAttribute("role", "tablist");
   list.setAttribute("aria-labelledby", label.id);
-  picker.append(label, list);
+  picker.append(label, hint, list);
 
   const tabs = names.map((name) => {
-    const tab = Object.assign(document.createElement("button"), { type: "button", className: "tab", id: `tab-${slug(name)}`, textContent: name });
+    const tab = Object.assign(document.createElement("button"), { type: "button", className: "tab", id: `tab-${slug(name)}` });
+    tab.innerHTML = CHECK;
+    tab.append(Object.assign(document.createElement("span"), { textContent: name }));
     tab.setAttribute("role", "tab");
     const mine = panels.filter((p) => p.name === name);
     tab.setAttribute("aria-controls", mine.map((p) => p.panel.id).join(" "));
-    for (const p of mine) p.panel.setAttribute("aria-labelledby", tab.id);
+    for (const p of mine) {
+      p.panel.setAttribute("aria-labelledby", tab.id);
+      // A small label at the top of each tool-specific part, so it's clear whose steps these are.
+      p.panel.prepend(Object.assign(document.createElement("span"), { className: "panel-tool", textContent: `For ${name}` }));
+    }
     list.append(tab);
     return { name, tab, panels: mine.map((p) => p.panel) };
   });
@@ -82,7 +92,7 @@ export function buildTabs(root) {
 
   list.addEventListener("click", (e) => {
     const tab = e.target.closest("[role=tab]");
-    if (tab) select(tab.textContent);
+    if (tab) select(tab.textContent.trim());
   });
   list.addEventListener("keydown", (e) => {
     const i = tabs.findIndex((t) => t.tab === document.activeElement);

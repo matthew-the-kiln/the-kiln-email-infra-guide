@@ -463,22 +463,37 @@ a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
 .copy-btn.is-done { color: var(--status-pass-text); background: var(--status-pass-bg); border-color: rgb(from var(--status-pass-line) r g b / 0.35); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---- Tabs (pick your sending tool) ---- */
-.tab-picker { margin-top: 28px; display: grid; gap: 10px; justify-items: start; scroll-margin-top: 16px; }
-.tabs { display: grid; grid-template-columns: minmax(0, 1fr); }
-.tab-list {
-  display: flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-  background: var(--kiln-paper-raised); border: 1px solid var(--kiln-line); border-radius: calc(var(--kiln-radius) + 4px);
-  max-width: 100%;
+/* ---- Tool picker (one per page) and the tool-specific parts it switches ---- */
+.tab-picker { margin-top: 32px; padding: 20px 22px 22px; display: grid; gap: 4px; scroll-margin-top: 16px; }
+.tab-picker-title {
+  font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144;
+  font-weight: 500; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15;
+}
+.tab-picker-hint { margin: 0 0 12px; color: var(--kiln-muted); font-size: 15px; }
+.tab-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr)); gap: 8px; }
+@media (max-width: 560px) {
+  .tab { font-size: 15.5px; padding: 10px 8px; }
+  .tab[aria-selected="true"] .tab-check { display: none; }
 }
 .tab {
-  font: inherit; font-size: 15px; font-weight: 600; color: var(--kiln-muted);
-  background: transparent; border: 0; border-radius: var(--kiln-radius);
-  padding: 9px 16px; cursor: pointer; transition: color 0.15s, background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 10px 14px;
+  font: inherit; font-size: 17px; font-weight: 600; color: var(--kiln-ink);
+  background: var(--kiln-paper); border: 1.5px solid var(--kiln-line); border-radius: var(--kiln-radius);
+  cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
-.tab:hover { color: var(--kiln-ink); }
-.tab[aria-selected="true"] { color: var(--kiln-paper); background: var(--kiln-ink); }
-.tab:focus-visible { outline-offset: 2px; }
-.tab-panel { padding-top: 4px; scroll-margin-top: 16px; min-width: 0; }
+.tab:hover { border-color: var(--kiln-ink); }
+.tab .tab-check { display: none; }
+.tab[aria-selected="true"] { color: var(--kiln-paper); background: var(--kiln-ink); border-color: var(--kiln-ink); }
+.tab[aria-selected="true"] .tab-check { display: block; }
+.tab:focus-visible { outline-offset: 3px; }
+.tabs { display: grid; grid-template-columns: minmax(0, 1fr); }
+.tab-panel { min-width: 0; scroll-margin-top: 16px; }
 .tab-panel:focus-visible { outline-offset: 4px; }
-.tab-panel > :first-child { margin-top: 16px; }
+.panel-tool {
+  display: inline-block; margin-top: 18px;
+  font-family: var(--kiln-font-mono); font-weight: 700; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--status-pass-text); background: var(--status-pass-bg);
+  border: 1px solid rgb(from var(--status-pass-line) r g b / 0.35); border-radius: 999px; padding: 4px 10px;
+}
+.tab-panel > .panel-tool + * { margin-top: 12px; }
