@@ -115,13 +115,18 @@ function embedLoomVideos(root) {
     });
     iframe.setAttribute("allow", "fullscreen; picture-in-picture");
     frame.append(iframe);
-    const caption = document.createElement("figcaption");
+    // The button sits in a row above the player, next to the line just above
+    // the link (like "Goes with ..."), lined up with the video's right edge.
+    const bar = document.createElement("div");
+    bar.className = "video-bar";
+    const lead = p.previousElementSibling;
+    if (lead?.tagName === "P") bar.append(lead);
     const open = Object.assign(document.createElement("a"), { href: links[0].href, className: "btn-secondary", textContent: "Open in Loom ", target: "_blank", rel: "noopener" });
     open.append(Object.assign(document.createElement("span"), { className: "arrow", textContent: "↗" }));
     open.lastChild.setAttribute("aria-hidden", "true");
     open.setAttribute("aria-label", `Open ${title.trim()} in Loom (new tab)`);
-    caption.append(open);
-    figure.append(frame, caption);
+    bar.append(open);
+    figure.append(bar, frame);
     p.replaceWith(figure);
   }
 }
