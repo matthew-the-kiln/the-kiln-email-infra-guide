@@ -1,5 +1,5 @@
 // Home page: one card per doc in docs/, with its title and first paragraph.
-import { DOCS, docSummary, fetchDoc } from "./docs.js";
+import { DOCS, docSummary, fetchDoc, pageUrl } from "./docs.js";
 
 const list = document.getElementById("doc-list");
 const status = document.getElementById("status");
@@ -7,7 +7,7 @@ const status = document.getElementById("status");
 try {
   const docs = await Promise.all(DOCS.map(async (slug) => ({ slug, ...docSummary(await fetchDoc(slug)) })));
   for (const doc of docs) {
-    const card = Object.assign(document.createElement("a"), { href: `${doc.slug}/`, className: "doc-card kiln-card" });
+    const card = Object.assign(document.createElement("a"), { href: pageUrl(doc.slug), className: "doc-card kiln-card" });
     const parts = [
       ["kiln-kicker", `docs/${doc.slug}.md`],
       ["doc-title", doc.title],

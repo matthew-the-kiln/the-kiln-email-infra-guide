@@ -1,12 +1,19 @@
 # The Kiln email infrastructure guide
 
-How The Kiln sets up email infrastructure, in plain English. It starts with a glossary of 22 terms. The core six (DNS, MX, TXT, SPF, DKIM and DMARC) each get an analogy, a picture of what happens behind the scenes, an example record and a common mistake. The setup and reputation terms get a sentence or two each.
+How The Kiln sets up email infrastructure, in plain English: step-by-step guides plus a glossary of the words you'll meet along the way.
 
 ## Reading the docs
 
 Everything lives in [`docs/`](docs/) as Markdown. Open a file on GitHub and it reads on its own, diagrams included (they're Mermaid, which GitHub renders).
 
-- [Glossary](docs/glossary.md)
+Read them in this order:
+
+1. [Choosing sending domains](docs/choosing-domains.md): what to name the domains you send cold email from, and which ending to buy
+2. [Buying domains on Cloudflare](docs/buying-domains.md): registering them, step by step
+
+And for reference:
+
+- [Glossary](docs/glossary.md): 22 terms. The core six (DNS, MX, TXT, SPF, DKIM and DMARC) each get an analogy, a diagram, an example record and a common mistake.
 
 Link to a term with its heading anchor, like [`docs/glossary.md#spf`](docs/glossary.md#spf) or [`#mx-record`](docs/glossary.md#mx-record).
 
@@ -20,7 +27,7 @@ To preview it locally, start any static server from the **repo root** (the site 
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. The root page forwards to `site/`, and the glossary is at `/site/glossary/`. A link like `/site/glossary/#spf` opens the SPF row.
+Then open http://localhost:8000. The root page forwards to `site/`, which lists the docs. Guides open at `/site/doc/?d=<name>` (for example `?d=buying-domains`), and the glossary at `/site/glossary/`, where a link like `/site/glossary/#spf` opens the SPF row.
 
 Two libraries load from jsDelivr at pinned versions: [marked](https://marked.js.org) 18.4.2 (Markdown) and [Mermaid](https://mermaid.js.org) 12.4.1 (diagrams, loaded only when a diagram is first opened). Fonts come from Google Fonts.
 
@@ -31,6 +38,23 @@ Two libraries load from jsDelivr at pinned versions: [marked](https://marked.js.
 3. The guide is then at `https://<org>.github.io/<repo>/`.
 
 The `.nojekyll` file at the root stops GitHub from running Jekyll, which would otherwise turn `docs/*.md` into HTML pages, and the site needs the raw Markdown. All paths in the site are relative, so it works under the `/<repo>/` sub-path.
+
+## Writing a guide
+
+Guides are plain Markdown in `docs/`. The site picks up a few conventions:
+
+| Markdown | Becomes |
+| --- | --- |
+| `# Buying domains on *Cloudflare*` | The page title. The *italic* phrase gets the hand-drawn underline (with no italic, the whole title does). |
+| The paragraph under the title | The subheading |
+| `## Step 1: Search for the domain` | A numbered step, listed in "On this page" |
+| `> **Tip:** ...` or `> **Our take:** ...` | A teal tip box |
+| `> **Watch out:** ...` or `> **Common mistake:** ...` | An amber warning box |
+| `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
+| Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
+| Anything after a `---` line | The page footer, for the date facts were last checked |
+
+To add a guide, put the `.md` file in `docs/` and add its name to the `DOCS` list in `site/assets/docs.js`, in reading order.
 
 ## Editing the glossary
 
@@ -60,16 +84,16 @@ docs/                        Markdown, the single source of truth
 site/
   index.html                 home page (list of docs)
   glossary/index.html        the glossary page
+  doc/index.html             any guide, as doc/?d=<name>
   assets/
     docs.js                  loads and splits ../docs/*.md (marked)
     accordion.js             rows, search, expand and collapse all, deep links
     mermaid.js               renders the diagrams in brand colors, light and dark
     email-check-simulator.js the "Try it" row
-    glossary.js, home.js     page scripts
+    glossary.js, doc.js,
+    home.js                  page scripts
     kiln.css                 Ink & Kiln styles
   brand/                     Kiln logo, doodle and glaze texture
 ```
 
 The "Try it" simulator at the top of the glossary page is the one site-only extra. It lives in `site/assets/email-check-simulator.js`.
-
-To add a doc, put the `.md` file in `docs/` and add its name to the `DOCS` list in `site/assets/docs.js`. The home page lists it from there. (Only the glossary has its own page layout so far.)

@@ -252,11 +252,14 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
 }
 .prose blockquote {
   margin-inline: 0; padding: 14px 16px;
-  background: var(--status-fail-bg); color: var(--kiln-ink);
-  border-left: 4px solid var(--status-fail-line); border-radius: var(--kiln-radius);
+  color: var(--kiln-ink);
+  border-left: 4px solid; border-radius: var(--kiln-radius);
 }
 .prose blockquote p { margin: 0; }
-.prose blockquote strong { color: var(--status-fail-text); }
+.prose blockquote.callout-warn { background: var(--status-fail-bg); border-color: var(--status-fail-line); }
+.prose blockquote.callout-warn strong { color: var(--status-fail-text); }
+.prose blockquote.callout-tip { background: var(--status-pass-bg); border-color: var(--status-pass-line); }
+.prose blockquote.callout-tip strong { color: var(--status-pass-text); }
 
 /* ---- Diagrams ---- */
 .diagram { margin: 16px 0 0; padding: 16px; background: var(--kiln-paper); border: 1px solid var(--kiln-line); border-radius: var(--kiln-radius); overflow-x: auto; }
@@ -311,3 +314,31 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
   .row-body { margin: 0 14px; }
   .diagram { padding: 8px; }
 }
+
+/* ---- Step-by-step guides (doc/?d=...) ---- */
+.doc-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (min-width: 980px) {
+  .doc-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 56px; }
+  .toc { position: sticky; top: 24px; }
+}
+.toc { padding: 18px 18px 14px; display: grid; gap: 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; color: var(--kiln-ink); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+.toc a:hover { color: var(--kiln-accent); }
+.toc-num { flex-shrink: 0; font-family: var(--kiln-font-mono); font-weight: 700; font-size: 12px; color: var(--kiln-muted); min-width: 1.4em; }
+
+.doc-body { max-width: 72ch; }
+.doc-body > :first-child { margin-top: 0; }
+.doc-body h2 { font-size: clamp(26px, 3.4vw, 34px); margin-top: 52px; scroll-margin-top: 16px; }
+.doc-body h3 { font-size: 22px; margin-top: 32px; scroll-margin-top: 16px; }
+.doc-body h2.step { display: flex; gap: 14px; align-items: center; }
+.step-num {
+  flex-shrink: 0; width: 1.5em; height: 1.5em; display: grid; place-items: center;
+  font-size: 0.72em; font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--kiln-ink); border-radius: 50%;
+}
+.doc-body ol { padding-left: 22px; }
+.doc-body ol li::marker { font-weight: 600; }
+.doc-body .contains-task-list, .doc-body ul:has(> li > input[type=checkbox]) { list-style: none; padding-left: 0; }
+.doc-body li:has(> input[type=checkbox]) { display: flex; gap: 10px; align-items: baseline; }
+.doc-body input[type=checkbox] { accent-color: var(--kiln-accent); margin: 0; transform: translateY(2px); }

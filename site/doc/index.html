@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email infrastructure guide · The Kiln</title>
+<meta name="description" content="Step-by-step guides to setting up email infrastructure.">
+<link rel="icon" href="../brand/kiln-mark-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,30..100;1,9..144,400..700,30..100&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/kiln.css">
+<script type="module" src="../assets/doc.js"></script>
+</head>
+<body>
+
+<div class="kiln-glaze" aria-hidden="true">
+  <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="kiln-gz" x1="0" y1="0" x2="1" y2=".35">
+        <stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#F59E0B"/>
+      </linearGradient>
+      <pattern id="kiln-topo" width="120" height="120" patternUnits="userSpaceOnUse">
+        <image href="../brand/texture-topographic.png" width="120" height="120"/>
+      </pattern>
+      <clipPath id="kiln-dip">
+        <path d="M0 0H1440V30C1380 40 1330 46 1262 41C1180 35 1120 22 1032 27C944 32 900 52 806 50C716 48 664 30 572 32C474 34 430 54 336 51C248 48 196 30 118 33C70 35 34 44 0 40Z"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#kiln-dip)">
+      <rect width="1440" height="64" fill="url(#kiln-gz)"/>
+      <rect width="1440" height="64" fill="url(#kiln-topo)" style="mix-blend-mode:multiply" opacity=".5"/>
+    </g>
+  </svg>
+</div>
+
+<main class="page">
+  <div class="chrome">
+    <a class="logo-link" href="../"><img class="kiln-logo" src="../brand/kiln-lockup-black.png" alt="The Kiln" width="338" height="80"></a>
+    <span class="kiln-kicker">Email infrastructure guide</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-row">
+      <h1 id="title"></h1>
+      <img class="kiln-doodle" src="../brand/envelope.png" alt="" width="306" height="306">
+    </div>
+    <p class="subtitle" id="intro"></p>
+  </header>
+
+  <div class="doc-layout">
+    <nav class="toc kiln-card" id="toc" aria-label="On this page" hidden>
+      <span class="kiln-kicker">On this page</span>
+      <ol id="toc-list"></ol>
+    </nav>
+    <article class="doc-body prose" id="content">
+      <p class="status-note" id="status">Loading the guide.</p>
+      <noscript><p class="status-note">This page needs JavaScript to show the docs. You can read them as Markdown in the repo's docs folder.</p></noscript>
+    </article>
+  </div>
+
+  <footer class="foot">
+    <svg viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 160 3, 330 8, 500 5 S 820 3, 998 6" fill="none" stroke="var(--kiln-ink)" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="foot-row"><span>The Kiln · A Clay Agency</span><div class="foot-note" id="foot-note"></div></div>
+  </footer>
+</main>
+</body>
+</html>

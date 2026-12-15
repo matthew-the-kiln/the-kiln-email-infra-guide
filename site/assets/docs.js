@@ -3,8 +3,8 @@
 // adds to or rewrites the content.
 import { Marked } from "https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.esm.js";
 
-/** Docs listed on the home page, by file name in docs/ (without .md). */
-export const DOCS = ["glossary"];
+/** Docs listed on the home page, in reading order, by file name in docs/ (without .md). */
+export const DOCS = ["choosing-domains", "buying-domains", "glossary"];
 
 // docs/ sits two levels above this file (site/assets/docs.js), so the same URL
 // works on GitHub Pages (user.github.io/<repo>/...) and on a local server.
@@ -33,6 +33,32 @@ export function docUrl(slug) {
   return new URL(`${slug}.md`, DOCS_URL).href;
 }
 
+/** The site page that shows a doc. The glossary has its own layout; every other doc uses doc/. */
+export function pageUrl(slug, hash = "") {
+  const path = slug === "glossary" ? "../glossary/" : `../doc/?d=${encodeURIComponent(slug)}`;
+  return new URL(path, import.meta.url).href + hash;
+}
+
+// Links between docs are written as relative .md links so they work on GitHub
+// ([SPF](glossary.md#spf)). On the site they point at the matching page.
+const MD_LINK = /^(?:\.\/)?([a-z0-9-]+)\.md(#[\w-]*)?$/i;
+
+function rewriteLinks(root) {
+  for (const a of root.querySelectorAll("a[href]")) {
+    const m = a.getAttribute("href").match(MD_LINK);
+    if (m) a.href = pageUrl(m[1], m[2] ?? "");
+  }
+}
+
+// "> **Tip:** ..." quotes get the calm style; "> **Watch out:**" and
+// "> **Common mistake:**" get the warning style.
+function styleCallouts(root) {
+  for (const quote of root.querySelectorAll("blockquote")) {
+    const label = quote.querySelector("p > strong:first-child")?.textContent ?? "";
+    quote.classList.add(/^(tip|our take|note)\b/i.test(label) ? "callout-tip" : "callout-warn");
+  }
+}
+
 /** Heading ids the way GitHub makes them, so #spf means the same thing in both places. */
 export function createSlugger() {
   const seen = new Map();
@@ -49,6 +75,8 @@ export function renderBlocks(tokens) {
   const list = Object.assign([...tokens], { links: {} });
   const tpl = document.createElement("template");
   tpl.innerHTML = md.parser(list);
+  rewriteLinks(tpl.content);
+  styleCallouts(tpl.content);
   for (const table of tpl.content.querySelectorAll("table")) {
     const wrap = document.createElement("div");
     wrap.className = "table-wrap";
@@ -66,6 +94,7 @@ export function renderInline(text, { unlink = false } = {}) {
   const tpl = document.createElement("template");
   tpl.innerHTML = md.parseInline(text);
   if (unlink) for (const a of tpl.content.querySelectorAll("a")) a.replaceWith(...a.childNodes);
+  else rewriteLinks(tpl.content);
   return tpl.content;
 }
 
@@ -141,4 +170,30 @@ export function parseGlossary(source) {
     }
   }
   return doc;
+}
+
+/**
+ * A step-by-step guide: # title (an *italic* phrase gets the hand mark),
+ * the paragraph under it as the intro, the rest as the body, and anything
+ * after a --- line as the footer.
+ */
+export function parseDoc(source) {
+  const tokens = md.lexer(source);
+  const doc = { title: "", intro: "", body: [], footer: [] };
+  let inFooter = false;
+  for (const token of tokens) {
+    if (inFooter) doc.footer.push(token);
+    else if (token.type === "hr") inFooter = true;
+    else if (token.type === "heading" && token.depth === 1 && !doc.title) doc.title = token.text;
+    else if (doc.title && !doc.intro && !doc.body.length && token.type === "paragraph") doc.intro = token.text;
+    else if (token.type !== "space") doc.body.push(token);
+  }
+  return doc;
+}
+
+/** Gives h2/h3 elements GitHub-style ids (the h1 is counted first, as on GitHub). */
+export function addHeadingIds(root, title) {
+  const slug = createSlugger();
+  if (title) slug(plainText(title));
+  for (const h of root.querySelectorAll("h2, h3")) h.id = slug(h.textContent);
 }
