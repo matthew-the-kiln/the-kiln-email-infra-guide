@@ -71,10 +71,12 @@ When the .com versions of your best names are taken:
 Work it out from how much you'll send each day:
 
 ```text
-domains = daily cold emails / (mailboxes per domain x emails per mailbox per day)
+domains = daily cold emails / (2 mailboxes per domain x emails per mailbox per day)
 ```
 
-For example, with 3 mailboxes per domain and 30 emails per mailbox a day, each domain carries 90 emails a day. Sending 450 a day then needs 5 domains. These are example numbers only: the mailbox and warm-up guides will set the real limits.
+We recommend **2 mailboxes per domain**, no more. Spreading mailboxes across more domains means one burned domain takes down fewer of them.
+
+For example, at 30 emails per mailbox a day, each domain carries 60 emails a day. Sending 450 a day then needs 8 domains (450 / 60 = 7.5, rounded up). The 30 is an example: the warm-up guide will set the real daily limit per mailbox.
 
 Buy one or two spares on top. New domains need a few weeks of [warm-up](glossary.md#warm-up) before they send at full volume, so a spare that's already warm can step in when another domain gets burned.
 
@@ -85,6 +87,6 @@ Buy one or two spares on top. New domains need a few weeks of [warm-up](glossary
 - [ ] .com where you can get it, .co or .net where you can't
 - [ ] Nothing copies or misspells another brand, or your own
 - [ ] Easy to say out loud on a call
-- [ ] Enough domains for your daily volume, plus one or two spares
+- [ ] Enough domains for your daily volume at 2 mailboxes each, plus one or two spares
 
 Next: [Buying domains on Cloudflare](buying-domains.md).

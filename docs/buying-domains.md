@@ -77,8 +77,8 @@ Keep one list of every sending domain, so renewals and retirements don't surpris
 
 | Domain | Bought | Renews | Cloudflare account | Used for |
 | --- | --- | --- | --- | --- |
-| `getacmeoutreach.com` | 16 Dec 2026 | 16 Dec 2027 | Acme Outreach | Outbound, mailboxes 1 to 3 |
-| `tryacmeoutreach.com` | 16 Dec 2026 | 16 Dec 2027 | Acme Outreach | Outbound, mailboxes 4 to 6 |
+| `getacmeoutreach.com` | 16 Dec 2026 | 16 Dec 2027 | Acme Outreach | Outbound, mailboxes 1 and 2 |
+| `tryacmeoutreach.com` | 16 Dec 2026 | 16 Dec 2027 | Acme Outreach | Outbound, mailboxes 3 and 4 |
 
 Next: setting up DNS records for the new domains (guide coming soon).
 
