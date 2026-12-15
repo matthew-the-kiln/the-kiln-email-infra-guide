@@ -357,7 +357,7 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
 .doc-body li:has(> input[type=checkbox]) { display: flex; gap: 10px; align-items: baseline; }
 .doc-body input[type=checkbox] { accent-color: var(--kiln-accent); margin: 0; transform: translateY(2px); }
 
-/* ---- Back / Next cards at the end of a guide ---- */
+/* ---- Previous / Next cards at the end of a guide ---- */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; }
 .pager-card {
   display: flex; align-items: center; gap: 16px;
@@ -366,7 +366,7 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
   color: var(--kiln-ink); text-decoration: none;
   transition: border-color 0.15s;
 }
-.pager-back { grid-column: 1; }
+.pager-previous { grid-column: 1; }
 .pager-next { justify-content: space-between; grid-column: 2; }
 .pager-next .pager-text { text-align: right; margin-left: auto; }
 a.pager-card:hover { border-color: var(--kiln-ink); }
@@ -382,10 +382,10 @@ a.pager-card:hover { border-color: var(--kiln-ink); }
 }
 a.pager-card:hover .pager-arrow { background: var(--kiln-ink); color: var(--kiln-paper); border-color: var(--kiln-ink); }
 a.pager-next:hover .pager-arrow { transform: translateX(3px); }
-a.pager-back:hover .pager-arrow { transform: translateX(-3px); }
+a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
 .pager-card.is-soon { background: transparent; border-style: dashed; color: var(--kiln-muted); }
 .pager-card.is-soon .pager-title { color: var(--kiln-muted); }
 @media (max-width: 560px) {
   .pager { grid-template-columns: 1fr; }
-  .pager-back, .pager-next { grid-column: 1; }
+  .pager-previous, .pager-next { grid-column: 1; }
 }

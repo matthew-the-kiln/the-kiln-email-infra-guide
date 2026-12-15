@@ -54,14 +54,14 @@ function buildToc(root) {
   if (list.children.length > 1) document.getElementById("toc").hidden = false;
 }
 
-// Back/Next cards. A link becomes a clickable card; plain text (like
+// Previous/Next cards. A link becomes a clickable card; plain text (like
 // "Setting up DNS records (coming soon)") becomes a quiet, unlinked one.
 function buildPager(nav) {
   if (!nav.length) return null;
   const pager = document.createElement("nav");
   pager.className = "pager";
   pager.setAttribute("aria-label", "Guides");
-  for (const dir of ["back", "next"]) {
+  for (const dir of ["previous", "next"]) {
     const item = nav.find((n) => n.dir === dir);
     if (!item) continue;
     const frag = renderInline(item.text);
@@ -71,7 +71,7 @@ function buildPager(nav) {
     if (link) card.href = link.href;
     const soon = /\s*\(coming soon\)\s*$/i;
     const name = (link ?? frag).textContent.trim();
-    const kicker = (dir === "back" ? "Back" : "Next") + (!link && soon.test(name) ? ", coming soon" : "");
+    const kicker = (dir === "previous" ? "Previous" : "Next") + (!link && soon.test(name) ? ", coming soon" : "");
     const label = Object.assign(document.createElement("span"), { className: "kiln-kicker", textContent: kicker });
     const title = Object.assign(document.createElement("span"), { className: "pager-title", textContent: name.replace(soon, "") });
     const text = document.createElement("span");
@@ -79,9 +79,9 @@ function buildPager(nav) {
     text.append(label, title);
     card.append(text);
     if (link) {
-      const arrow = Object.assign(document.createElement("span"), { className: "pager-arrow", textContent: dir === "back" ? "←" : "→" });
+      const arrow = Object.assign(document.createElement("span"), { className: "pager-arrow", textContent: dir === "previous" ? "←" : "→" });
       arrow.setAttribute("aria-hidden", "true");
-      if (dir === "back") card.prepend(arrow);
+      if (dir === "previous") card.prepend(arrow);
       else card.append(arrow);
     }
     pager.append(card);

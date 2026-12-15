@@ -177,9 +177,9 @@ export function parseGlossary(source) {
  * the paragraph under it as the intro, the rest as the body, and anything
  * after a --- line as the footer.
  */
-// "**Back:** [Page](page.md)" and "**Next:** [Page](page.md)" paragraphs become
-// the Back/Next cards at the bottom of a guide.
-const NAV = /^\*{0,2}(back|next):\*{0,2}\s*/i;
+// "**Previous:** [Page](page.md)" and "**Next:** [Page](page.md)" paragraphs become
+// the Previous/Next cards at the bottom of a guide.
+const NAV = /^\*{0,2}(previous|next):\*{0,2}\s*/i;
 
 export function parseDoc(source) {
   const tokens = md.lexer(source);

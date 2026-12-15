@@ -52,7 +52,7 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `> **Watch out:** ...` or `> **Common mistake:** ...` | An amber warning box |
 | `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
 | Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
-| `**Back:** [Choosing sending domains](choosing-domains.md)` and `**Next:** [...](...)` | Back and Next cards at the bottom of the page. A Next with no link, like `**Next:** Setting up DNS records (coming soon)`, shows as a quiet "coming soon" card. |
+| `**Previous:** [Choosing sending domains](choosing-domains.md)` and `**Next:** [...](...)` | Previous and Next cards at the bottom of the page. A Next with no link, like `**Next:** Setting up DNS records (coming soon)`, shows as a quiet "coming soon" card. |
 | Anything after a `---` line | The page footer, for the date facts were last checked |
 
 To add a guide, put the `.md` file in `docs/` and add its name to the `DOCS` list in `site/assets/docs.js`, in reading order.

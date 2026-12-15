@@ -80,7 +80,7 @@ Keep one list of every sending domain, so renewals and retirements don't surpris
 | `getacmeoutreach.com` | 16 Dec 2026 | 16 Dec 2027 | Acme Outreach | Outbound, mailboxes 1 and 2 |
 | `tryacmeoutreach.com` | 16 Dec 2026 | 16 Dec 2027 | Acme Outreach | Outbound, mailboxes 3 and 4 |
 
-**Back:** [Choosing sending domains](choosing-domains.md)
+**Previous:** [Choosing sending domains](choosing-domains.md)
 
 **Next:** Setting up DNS records (coming soon)
 
