@@ -253,12 +253,12 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
 .prose blockquote {
   margin-inline: 0; padding: 14px 16px;
   color: var(--kiln-ink);
-  border-left: 4px solid; border-radius: var(--kiln-radius);
+  border: 1px solid; border-radius: var(--kiln-radius);
 }
 .prose blockquote p { margin: 0; }
-.prose blockquote.callout-warn { background: var(--status-fail-bg); border-color: var(--status-fail-line); }
+.prose blockquote.callout-warn { background: var(--status-fail-bg); border-color: rgb(from var(--status-fail-line) r g b / 0.35); }
 .prose blockquote.callout-warn strong { color: var(--status-fail-text); }
-.prose blockquote.callout-tip { background: var(--status-pass-bg); border-color: var(--status-pass-line); }
+.prose blockquote.callout-tip { background: var(--status-pass-bg); border-color: rgb(from var(--status-pass-line) r g b / 0.35); }
 .prose blockquote.callout-tip strong { color: var(--status-pass-text); }
 
 /* ---- Diagrams ---- */
@@ -296,9 +296,9 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
 }
 .status-pass { background: var(--status-pass-bg); color: var(--status-pass-text); border-color: var(--status-pass-line); }
 .status-fail { background: var(--status-fail-bg); color: var(--status-fail-text); border-color: var(--status-fail-line); }
-.sim-outcome { grid-column: 1 / -1; border-left-width: 4px; }
-.sim-outcome.tone-pass { background: var(--status-pass-bg); border-color: var(--status-pass-line); }
-.sim-outcome.tone-fail { background: var(--status-fail-bg); border-color: var(--status-fail-line); }
+.sim-outcome { grid-column: 1 / -1; }
+.sim-outcome.tone-pass { background: var(--status-pass-bg); border-color: rgb(from var(--status-pass-line) r g b / 0.35); }
+.sim-outcome.tone-fail { background: var(--status-fail-bg); border-color: rgb(from var(--status-fail-line) r g b / 0.35); }
 .sim-outcome-label { font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144; font-weight: 500; font-size: clamp(28px, 4vw, 36px); letter-spacing: -0.02em; line-height: 1.05; }
 .sim-outcome.tone-pass .sim-outcome-label { color: var(--status-pass-text); }
 .sim-outcome.tone-fail .sim-outcome-label { color: var(--status-fail-text); }
