@@ -89,4 +89,4 @@ Buy one or two spares on top. New domains need a few weeks of [warm-up](glossary
 - [ ] Easy to say out loud on a call
 - [ ] Enough domains for your daily volume at 2 mailboxes each, plus one or two spares
 
-Next: [Buying domains on Cloudflare](buying-domains.md).
+**Next:** [Buying domains on Cloudflare](buying-domains.md)

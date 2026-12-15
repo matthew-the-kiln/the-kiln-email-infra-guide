@@ -54,6 +54,41 @@ function buildToc(root) {
   if (list.children.length > 1) document.getElementById("toc").hidden = false;
 }
 
+// Back/Next cards. A link becomes a clickable card; plain text (like
+// "Setting up DNS records (coming soon)") becomes a quiet, unlinked one.
+function buildPager(nav) {
+  if (!nav.length) return null;
+  const pager = document.createElement("nav");
+  pager.className = "pager";
+  pager.setAttribute("aria-label", "Guides");
+  for (const dir of ["back", "next"]) {
+    const item = nav.find((n) => n.dir === dir);
+    if (!item) continue;
+    const frag = renderInline(item.text);
+    const link = frag.querySelector("a");
+    const card = document.createElement(link ? "a" : "div");
+    card.className = `pager-card pager-${dir}${link ? "" : " is-soon"}`;
+    if (link) card.href = link.href;
+    const soon = /\s*\(coming soon\)\s*$/i;
+    const name = (link ?? frag).textContent.trim();
+    const kicker = (dir === "back" ? "Back" : "Next") + (!link && soon.test(name) ? ", coming soon" : "");
+    const label = Object.assign(document.createElement("span"), { className: "kiln-kicker", textContent: kicker });
+    const title = Object.assign(document.createElement("span"), { className: "pager-title", textContent: name.replace(soon, "") });
+    const text = document.createElement("span");
+    text.className = "pager-text";
+    text.append(label, title);
+    card.append(text);
+    if (link) {
+      const arrow = Object.assign(document.createElement("span"), { className: "pager-arrow", textContent: dir === "back" ? "←" : "→" });
+      arrow.setAttribute("aria-hidden", "true");
+      if (dir === "back") card.prepend(arrow);
+      else card.append(arrow);
+    }
+    pager.append(card);
+  }
+  return pager;
+}
+
 try {
   if (!DOCS.includes(slug) || slug === "glossary") throw new Error(`There's no guide called "${slug}"`);
   const doc = parseDoc(await fetchDoc(slug));
@@ -68,6 +103,8 @@ try {
   // Checklists are tickable on the site (nothing is saved).
   for (const box of body.querySelectorAll('input[type=checkbox]')) box.disabled = false;
   status.replaceWith(body);
+  const pager = buildPager(doc.nav);
+  if (pager) content.append(pager);
   buildToc(content);
   mountDiagrams(content);
   if (doc.footer.length) document.getElementById("foot-note").append(renderBlocks(doc.footer));

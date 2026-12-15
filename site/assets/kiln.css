@@ -356,3 +356,36 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
 .doc-body .contains-task-list, .doc-body ul:has(> li > input[type=checkbox]) { list-style: none; padding-left: 0; }
 .doc-body li:has(> input[type=checkbox]) { display: flex; gap: 10px; align-items: baseline; }
 .doc-body input[type=checkbox] { accent-color: var(--kiln-accent); margin: 0; transform: translateY(2px); }
+
+/* ---- Back / Next cards at the end of a guide ---- */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; }
+.pager-card {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; min-height: 92px; box-sizing: border-box;
+  background: var(--kiln-paper-raised); border: 1px solid var(--kiln-line); border-radius: var(--kiln-radius);
+  color: var(--kiln-ink); text-decoration: none;
+  transition: border-color 0.15s;
+}
+.pager-back { grid-column: 1; }
+.pager-next { justify-content: space-between; grid-column: 2; }
+.pager-next .pager-text { text-align: right; margin-left: auto; }
+a.pager-card:hover { border-color: var(--kiln-ink); }
+.pager-text { display: grid; gap: 6px; }
+.pager-title {
+  font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144;
+  font-weight: 500; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15;
+}
+.pager-arrow {
+  flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center;
+  font-size: 18px; border: 1px solid var(--kiln-line); border-radius: 50%;
+  transition: transform 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+}
+a.pager-card:hover .pager-arrow { background: var(--kiln-ink); color: var(--kiln-paper); border-color: var(--kiln-ink); }
+a.pager-next:hover .pager-arrow { transform: translateX(3px); }
+a.pager-back:hover .pager-arrow { transform: translateX(-3px); }
+.pager-card.is-soon { background: transparent; border-style: dashed; color: var(--kiln-muted); }
+.pager-card.is-soon .pager-title { color: var(--kiln-muted); }
+@media (max-width: 560px) {
+  .pager { grid-template-columns: 1fr; }
+  .pager-back, .pager-next { grid-column: 1; }
+}

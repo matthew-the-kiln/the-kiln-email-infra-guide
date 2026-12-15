@@ -177,15 +177,22 @@ export function parseGlossary(source) {
  * the paragraph under it as the intro, the rest as the body, and anything
  * after a --- line as the footer.
  */
+// "**Back:** [Page](page.md)" and "**Next:** [Page](page.md)" paragraphs become
+// the Back/Next cards at the bottom of a guide.
+const NAV = /^\*{0,2}(back|next):\*{0,2}\s*/i;
+
 export function parseDoc(source) {
   const tokens = md.lexer(source);
-  const doc = { title: "", intro: "", body: [], footer: [] };
+  const doc = { title: "", intro: "", body: [], footer: [], nav: [] };
   let inFooter = false;
   for (const token of tokens) {
     if (inFooter) doc.footer.push(token);
     else if (token.type === "hr") inFooter = true;
     else if (token.type === "heading" && token.depth === 1 && !doc.title) doc.title = token.text;
     else if (doc.title && !doc.intro && !doc.body.length && token.type === "paragraph") doc.intro = token.text;
+    else if (token.type === "paragraph" && NAV.test(token.text)) {
+      doc.nav.push({ dir: token.text.match(NAV)[1].toLowerCase(), text: token.text.replace(NAV, "") });
+    }
     else if (token.type !== "space") doc.body.push(token);
   }
   return doc;
