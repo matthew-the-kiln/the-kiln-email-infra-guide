@@ -3,8 +3,29 @@
 // adds to or rewrites the content.
 import { Marked } from "https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.esm.js";
 
-/** Docs listed on the home page, in reading order, by file name in docs/ (without .md). */
-export const DOCS = ["choosing-domains", "buying-domains", "adding-domains", "google-workspace", "redirects", "connecting-mailboxes", "videos", "glossary"];
+/**
+ * How the home page groups the docs (file names in docs/, without .md).
+ * In a numbered section each item is one step; a step with two names is an
+ * either/or choice, shown side by side.
+ */
+export const HOME = [
+  {
+    id: "set-up",
+    title: "Set it up, step by step",
+    note: "Follow these in order. Step 2 depends on where the domain was bought.",
+    numbered: true,
+    items: [["choosing-domains"], ["buying-domains", "adding-domains"], ["google-workspace"], ["redirects"], ["connecting-mailboxes"]],
+  },
+  {
+    id: "reference",
+    title: "Look things up",
+    note: "Plain-English definitions, and recorded walkthroughs of the setup.",
+    items: [["glossary"], ["videos"]],
+  },
+];
+
+/** Every doc the site serves, in home page order. */
+export const DOCS = HOME.flatMap((s) => s.items.flat());
 
 // docs/ sits two levels above this file (site/assets/docs.js), so the same URL
 // works on GitHub Pages (user.github.io/<repo>/...) and on a local server.
@@ -219,7 +240,9 @@ export function docSummary(source) {
   const intro = tokens.find((t) => t.type === "paragraph");
   // A "> **Unverified:** ..." callout marks a guide nobody has run end to end yet.
   const unverified = tokens.some((t) => t.type === "blockquote" && /^\*\*unverified:?\*\*/i.test(t.text.trim()));
-  return { title: h1 ? plainText(h1.text) : "", intro: intro ? plainText(intro.text) : "", unverified };
+  // A "> **Video:** ..." callout (anywhere, even inside a list) means the guide has a walkthrough.
+  const hasVideo = /^>\s*\*\*video:?\*\*/im.test(source);
+  return { title: h1 ? plainText(h1.text) : "", intro: intro ? plainText(intro.text) : "", unverified, hasVideo };
 }
 
 /**

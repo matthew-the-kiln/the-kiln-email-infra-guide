@@ -151,9 +151,42 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 .foot-note a { color: inherit; }
 
 /* ---- Home ---- */
-.doc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+/* Home: sections, numbered steps (with either/or options) and cards. */
+.home-sections { display: grid; gap: 56px; }
+.home-section { display: grid; gap: 20px; }
+.home-section-head { display: grid; gap: 6px; }
+.home-section-head h2 { font-size: clamp(26px, 3.4vw, 34px); }
+.home-section-note { margin: 0; color: var(--kiln-muted); font-size: 16px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.step-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; padding-bottom: 18px; position: relative; }
+.step-row:last-child { padding-bottom: 0; }
+/* The line joining the step numbers. */
+.step-row:not(:last-child)::before {
+  content: ""; position: absolute; left: 25px; top: 56px; bottom: 4px; width: 1.5px; background: var(--kiln-line);
+}
+.step-badge {
+  width: 52px; height: 52px; display: grid; place-items: center;
+  font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144; font-weight: 500; font-size: 24px;
+  border: 1.5px solid var(--kiln-ink); border-radius: 50%; background: var(--kiln-paper);
+}
+.step-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.step-options.is-choice { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+.step-or {
+  align-self: center; font-family: var(--kiln-font-mono); font-weight: 700; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--kiln-muted);
+}
+@media (max-width: 720px) {
+  .step-row { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+  .step-badge { width: 40px; height: 40px; font-size: 19px; }
+  .step-row:not(:last-child)::before { left: 19px; top: 44px; }
+  .step-options.is-choice { grid-template-columns: minmax(0, 1fr); }
+  .step-or { justify-self: center; }
+}
+
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .doc-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px; }
-.doc-card .doc-intro { margin-bottom: 10px; }
+.doc-card .doc-intro { margin: 0 0 10px; }
 /* The button sits at the bottom, so buttons line up across a row of cards. */
 .doc-card .btn-primary { margin-top: auto; }
 .btn-primary {
@@ -166,7 +199,8 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 .btn-primary:hover { background: transparent; color: var(--kiln-ink); }
 .btn-primary .arrow { transition: transform 0.15s; }
 .btn-primary:hover .arrow { transform: translateX(3px); }
-.doc-title { font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144; font-weight: 500; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }
+.doc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.doc-title { margin: 0; font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144; font-weight: 500; font-size: 26px; letter-spacing: -0.02em; line-height: 1.12; }
 .doc-intro { color: var(--kiln-muted); font-size: 15px; }
 
 /* ---- Glossary toolbar ---- */

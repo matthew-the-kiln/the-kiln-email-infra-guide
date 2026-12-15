@@ -65,7 +65,7 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `**Previous:** [Choosing sending domains](choosing-domains.md)` and `**Next:** [...](...)` | Previous and Next cards at the bottom of the page. A Next with no link, like `**Next:** Setting up DNS records (coming soon)`, shows as a quiet "coming soon" card. |
 | Anything after a `---` line | The page footer, for the date facts were last checked |
 
-To add a guide, put the `.md` file in `docs/` and add its name to the `DOCS` list in `site/assets/docs.js`, in reading order.
+To add a guide, put the `.md` file in `docs/` and add its name to `HOME` in `site/assets/docs.js`. That list sets the home page: numbered steps in reading order (a step with two names shows them side by side as either/or), then the reference pages. A guide with a `> **Video:**` box gets a "Video" tag on its card.
 
 ## Editing the glossary
 
