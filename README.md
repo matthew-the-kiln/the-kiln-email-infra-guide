@@ -1,0 +1,75 @@
+# The Kiln email infrastructure guide
+
+How The Kiln sets up email infrastructure, in plain English. It starts with a glossary of 22 terms. The core six (DNS, MX, TXT, SPF, DKIM and DMARC) each get an analogy, a picture of what happens behind the scenes, an example record and a common mistake. The setup and reputation terms get a sentence or two each.
+
+## Reading the docs
+
+Everything lives in [`docs/`](docs/) as Markdown. Open a file on GitHub and it reads on its own, diagrams included (they're Mermaid, which GitHub renders).
+
+- [Glossary](docs/glossary.md)
+
+Link to a term with its heading anchor, like [`docs/glossary.md#spf`](docs/glossary.md#spf) or [`#mx-record`](docs/glossary.md#mx-record).
+
+## Running the site
+
+The site in [`site/`](site/) is plain HTML, CSS and JavaScript, with no build step and nothing to install. It reads `docs/*.md` in the browser and shows them with The Kiln's Ink & Kiln look. It never keeps its own copy of the text: edit the Markdown, refresh, and the site follows.
+
+To preview it locally, start any static server from the **repo root** (the site loads `../docs`, so serving `site/` alone won't work, and opening the file directly won't either):
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. The root page forwards to `site/`, and the glossary is at `/site/glossary/`. A link like `/site/glossary/#spf` opens the SPF row.
+
+Two libraries load from jsDelivr at pinned versions: [marked](https://marked.js.org) 18.4.2 (Markdown) and [Mermaid](https://mermaid.js.org) 12.4.1 (diagrams, loaded only when a diagram is first opened). Fonts come from Google Fonts.
+
+## Deploying to GitHub Pages
+
+1. Push the repo to GitHub.
+2. In the repo, go to Settings, Pages, and under "Build and deployment" pick **Deploy from a branch**, branch `main`, folder `/ (root)`.
+3. The guide is then at `https://<org>.github.io/<repo>/`.
+
+The `.nojekyll` file at the root stops GitHub from running Jekyll, which would otherwise turn `docs/*.md` into HTML pages, and the site needs the raw Markdown. All paths in the site are relative, so it works under the `/<repo>/` sub-path.
+
+## Editing the glossary
+
+The site splits `docs/glossary.md` by its headings, so keep this shape:
+
+| Markdown | Becomes |
+| --- | --- |
+| `# Glossary` and the paragraph under it | Page title and subheading |
+| `## Group name` | A section label |
+| `### Term` | One accordion row. Its id is the heading slug (`SPF` is `#spf`, `MX record` is `#mx-record`). |
+| First paragraph under a term | The one-line summary, shown when the row is closed |
+| A paragraph starting `**Think of it as:**` | The analogy chip, shown when the row is closed |
+| Everything else under the term | The expanded body: text, ` ```mermaid ` diagrams, records, tables |
+| A `> **Common mistake:** ...` quote | The highlighted callout |
+| Anything after a `---` line | The page footer (the date values were last checked) |
+
+Diagrams: 8 nodes at most, plain-English labels, quotes around any label with `:`, `=`, `@` or parentheses, and no `%%{init}%%` block (the site sets the colors).
+
+Copy rules (from the Ink & Kiln voice guide): sentence case, no em-dashes, no buzzwords, real numbers.
+
+## Repo layout
+
+```text
+index.html                   forwards to site/
+.nojekyll                    tells GitHub Pages to serve files as they are
+docs/                        Markdown, the single source of truth
+site/
+  index.html                 home page (list of docs)
+  glossary/index.html        the glossary page
+  assets/
+    docs.js                  loads and splits ../docs/*.md (marked)
+    accordion.js             rows, search, expand and collapse all, deep links
+    mermaid.js               renders the diagrams in brand colors, light and dark
+    email-check-simulator.js the "Try it" row
+    glossary.js, home.js     page scripts
+    kiln.css                 Ink & Kiln styles
+  brand/                     Kiln logo, doodle and glaze texture
+```
+
+The "Try it" simulator at the top of the glossary page is the one site-only extra. It lives in `site/assets/email-check-simulator.js`.
+
+To add a doc, put the `.md` file in `docs/` and add its name to the `DOCS` list in `site/assets/docs.js`. The home page lists it from there. (Only the glossary has its own page layout so far.)
