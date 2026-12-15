@@ -450,12 +450,13 @@ a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
 /* The code scrolls on its own; the button sits beside it and never covers text. */
 .prose .code-block > pre { flex: 1; min-width: 0; margin: 0; border: 0; background: none; }
 .copy-btn {
-  flex-shrink: 0; margin: 8px 8px 8px 6px;
-  font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1;
-  color: var(--kiln-ink); background: var(--kiln-paper-raised);
-  border: 1px solid var(--kiln-line); border-radius: var(--kiln-radius);
-  padding: 7px 10px; cursor: pointer;
+  flex-shrink: 0; margin: 7px 7px 7px 4px;
+  width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
+  color: var(--kiln-muted); background: transparent;
+  border: 1px solid transparent; border-radius: var(--kiln-radius);
+  cursor: pointer; transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
-.copy-btn:hover { border-color: var(--kiln-ink); }
+.copy-btn svg { display: block; }
+.copy-btn:hover { color: var(--kiln-ink); background: var(--kiln-paper-raised); border-color: var(--kiln-line); }
 .copy-btn.is-done { color: var(--status-pass-text); background: var(--status-pass-bg); border-color: rgb(from var(--status-pass-line) r g b / 0.35); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

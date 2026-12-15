@@ -87,25 +87,34 @@ export function renderBlocks(tokens) {
   return tpl.content;
 }
 
-// A "Copy" button on every code block (records, commands), not on diagrams.
+// Copy and done icons for the code-block button (drawn in currentColor).
+const COPY_ICON =
+  '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 4.5 C 13 3.7 12.3 3 11.5 3 H 5 C 3.9 3 3 3.9 3 5 V 11.5 C 3 12.3 3.7 13 4.5 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const DONE_ICON =
+  '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5 L 8.2 14.5 L 16 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// A copy button on every code block (records, commands), not on diagrams.
 function addCopyButtons(root) {
   for (const pre of root.querySelectorAll("pre:not(.mermaid-source)")) {
     const wrap = document.createElement("div");
     wrap.className = "code-block";
-    const button = Object.assign(document.createElement("button"), { type: "button", className: "copy-btn", textContent: "Copy" });
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "copy-btn", title: "Copy" });
+    button.innerHTML = COPY_ICON;
     button.setAttribute("aria-label", "Copy code");
     const status = Object.assign(document.createElement("span"), { className: "visually-hidden" });
     status.setAttribute("aria-live", "polite");
     let timer;
     button.addEventListener("click", async () => {
       const ok = await copyText(pre.textContent.replace(/\n$/, ""));
-      button.textContent = ok ? "Copied" : "Press Cmd+C";
+      if (ok) button.innerHTML = DONE_ICON;
       button.classList.toggle("is-done", ok);
-      status.textContent = ok ? "Copied to clipboard" : "";
+      button.title = ok ? "Copied" : "Press Cmd+C to copy";
+      status.textContent = ok ? "Copied to clipboard" : "Selected. Press Cmd+C to copy.";
       if (!ok) selectText(pre);
       clearTimeout(timer);
       timer = setTimeout(() => {
-        button.textContent = "Copy";
+        button.innerHTML = COPY_ICON;
+        button.title = "Copy";
         button.classList.remove("is-done");
         status.textContent = "";
       }, 1800);
