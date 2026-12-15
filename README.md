@@ -12,6 +12,7 @@ Read them in this order:
 2. [Buying domains on Cloudflare](docs/buying-domains.md): registering them, step by step
 3. [Adding an existing domain to Cloudflare](docs/adding-domains.md): moving the DNS of a domain bought elsewhere, like GoDaddy, to Cloudflare
 4. [Setting up Google Workspace](docs/google-workspace.md): adding each sending domain to Workspace, creating its 2 mailboxes, and its MX, SPF, DKIM and DMARC records in Cloudflare
+5. [Redirecting sending domains in bulk](docs/redirects.md): sending visitors of every sending domain to the main website with Cloudflare Bulk Redirects
 
 And for reference:
 

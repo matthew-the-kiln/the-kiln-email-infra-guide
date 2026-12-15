@@ -190,7 +190,7 @@ For each sending domain:
 
 **Previous:** [Adding an existing domain to Cloudflare](adding-domains.md)
 
-**Next:** Setting up redirects on Cloudflare (coming soon)
+**Next:** [Redirecting sending domains in bulk](redirects.md)
 
 ---
 
