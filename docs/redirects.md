@@ -131,6 +131,8 @@ The rule already points at the list, so there's nothing else to change.
 
 **Previous:** [Setting up Google Workspace](google-workspace.md)
 
+**Next:** [Connecting mailboxes to your sending tool](connecting-mailboxes.md)
+
 ---
 
 Steps checked on 16 Dec 2026 against Cloudflare's docs: [Bulk Redirects](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/), [Create in the dashboard](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/), [Parameters](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/parameters/), [CSV format](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/csv-file-format/), [Availability](https://developers.cloudflare.com/rules/url-forwarding/) and [Proxy status](https://developers.cloudflare.com/dns/proxy-status/).

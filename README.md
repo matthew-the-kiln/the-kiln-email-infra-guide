@@ -13,6 +13,7 @@ Read them in this order:
 3. [Adding an existing domain to Cloudflare](docs/adding-domains.md): moving the DNS of a domain bought elsewhere, like GoDaddy, to Cloudflare
 4. [Setting up Google Workspace](docs/google-workspace.md): adding each sending domain to Workspace, creating its 2 mailboxes, and its MX, SPF, DKIM and DMARC records in Cloudflare
 5. [Redirecting sending domains in bulk](docs/redirects.md): sending visitors of every sending domain to the main website with Cloudflare Bulk Redirects
+6. [Connecting mailboxes to your sending tool](docs/connecting-mailboxes.md): connecting each mailbox to Instantly, Apollo or Smartlead with Google sign-in (OAuth)
 
 And for reference:
 
@@ -53,6 +54,7 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `## Step 1: Search for the domain` | A numbered step, listed in "On this page" |
 | `> **Tip:** ...` or `> **Our take:** ...` | A teal tip box |
 | `> **Watch out:** ...` or `> **Common mistake:** ...` | An amber warning box |
+| `<!-- tabs -->`, then `### Instantly`, `### Apollo`... then `<!-- /tabs -->` | Tabs: the reader picks one section. Several tab groups on a page stay in step, the choice is remembered, and `#apollo` opens that tab. On GitHub the sections read one after another. |
 | `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
 | Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
 | `> **Unverified:** ...` | An amber box on the page, and an "Unverified" badge on the home page card. Use it for guides nobody has run end to end yet. |

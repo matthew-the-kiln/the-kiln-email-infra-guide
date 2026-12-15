@@ -4,7 +4,7 @@
 import { Marked } from "https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.esm.js";
 
 /** Docs listed on the home page, in reading order, by file name in docs/ (without .md). */
-export const DOCS = ["choosing-domains", "buying-domains", "adding-domains", "google-workspace", "redirects", "glossary"];
+export const DOCS = ["choosing-domains", "buying-domains", "adding-domains", "google-workspace", "redirects", "connecting-mailboxes", "glossary"];
 
 // docs/ sits two levels above this file (site/assets/docs.js), so the same URL
 // works on GitHub Pages (user.github.io/<repo>/...) and on a local server.

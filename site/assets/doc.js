@@ -1,6 +1,7 @@
 // doc/?d=<name> page: shows any step-by-step guide from docs/<name>.md.
 import { DOCS, addHeadingIds, docUrl, fetchDoc, parseDoc, plainText, renderBlocks, renderInline } from "./docs.js";
 import { mountDiagrams } from "./mermaid.js";
+import { buildTabs } from "./tabs.js";
 
 const MARK =
   '<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 92 10, 132 6 S 186 4, 197 7" fill="none" stroke="var(--kiln-accent)" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -102,6 +103,7 @@ try {
   styleSteps(body);
   // Checklists are tickable on the site (nothing is saved).
   for (const box of body.querySelectorAll('input[type=checkbox]')) box.disabled = false;
+  const tabs = buildTabs(body);
   status.replaceWith(body);
   const pager = buildPager(doc.nav);
   if (pager) content.append(pager);
@@ -109,8 +111,16 @@ try {
   mountDiagrams(content);
   if (doc.footer.length) document.getElementById("foot-note").append(renderBlocks(doc.footer));
 
-  // The browser tried to scroll to #anchor before the content existed.
-  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "start" });
+  // The browser tried to scroll to #anchor before the content existed. A hash
+  // naming a tab (like #apollo) also switches to that tab.
+  const scrollToHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = tabs.selectFromHash(id)?.closest(".tabs") ?? document.getElementById(id);
+    target?.scrollIntoView({ block: "start" });
+  };
+  scrollToHash();
+  window.addEventListener("hashchange", scrollToHash);
 } catch (err) {
   status.textContent = `${err.message}. `;
   if (DOCS.includes(slug)) status.append(Object.assign(document.createElement("a"), { href: docUrl(slug), textContent: `Read docs/${slug}.md directly` }), ".");
