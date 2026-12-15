@@ -136,7 +136,11 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 .hero { display: grid; gap: 20px; }
 .hero-row { display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; }
 .hero-row .kiln-doodle { flex-shrink: 0; }
-@media (max-width: 560px) { .hero-row .kiln-doodle { width: 72px; } }
+/* Phones: the doodle sits above the title, so a long marked phrase (which can't wrap) never pushes it off screen. */
+@media (max-width: 560px) {
+  .hero-row { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }
+  .hero-row .kiln-doodle { width: 64px; align-self: flex-end; }
+}
 .subtitle { font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45; color: var(--kiln-muted); max-width: 52ch; margin: 0; }
 
 .foot { display: grid; gap: 12px; }
@@ -148,8 +152,18 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 
 /* ---- Home ---- */
 .doc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-.doc-card { display: grid; gap: 8px; padding: 22px; text-decoration: none; color: var(--kiln-ink); transition: border-color 0.15s; }
-.doc-card:hover { border-color: var(--kiln-accent); }
+.doc-card { display: grid; gap: 8px; padding: 22px; grid-template-rows: auto auto 1fr auto; }
+.doc-card .btn-primary { justify-self: start; margin-top: 10px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 15px; font-weight: 600; text-decoration: none;
+  color: var(--kiln-paper); background: var(--kiln-ink);
+  border: 1px solid var(--kiln-ink); border-radius: var(--kiln-radius);
+  padding: 10px 16px; cursor: pointer;
+}
+.btn-primary:hover { background: transparent; color: var(--kiln-ink); }
+.btn-primary .arrow { transition: transform 0.15s; }
+.btn-primary:hover .arrow { transform: translateX(3px); }
 .doc-title { font-family: var(--kiln-font-display); font-variation-settings: "SOFT" 80, "opsz" 144; font-weight: 500; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }
 .doc-intro { color: var(--kiln-muted); font-size: 15px; }
 
