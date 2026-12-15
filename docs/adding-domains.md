@@ -4,6 +4,8 @@ Step by step: move the DNS of a domain bought somewhere else, like GoDaddy, to C
 
 If you bought the domain on Cloudflare, it's already set up: skip this guide.
 
+> **Video:** watch [Part III.1](videos.md#part-iii1-transferring-domain-management-from-godaddy-to-cloudflare) and [Part III.2](videos.md#part-iii2-validating-if-transferred--testings) of the walkthrough.
+
 ## What changes and what doesn't
 
 Adding a domain to Cloudflare moves its [DNS](glossary.md#dns): from now on, Cloudflare's nameservers answer for it and you edit its records in Cloudflare. The domain itself stays registered at GoDaddy, so renewals and billing stay there too.

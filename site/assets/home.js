@@ -22,9 +22,9 @@ try {
     const button = Object.assign(document.createElement("a"), {
       href: pageUrl(doc.slug),
       className: "btn-primary",
-      textContent: doc.slug === "glossary" ? "Open the glossary " : "Read the guide ",
+      textContent: { glossary: "Open the glossary ", videos: "Watch the videos " }[doc.slug] ?? "Read the guide ",
     });
-    button.setAttribute("aria-label", `${doc.slug === "glossary" ? "Open" : "Read"} ${doc.title}`);
+    button.setAttribute("aria-label", `${{ glossary: "Open", videos: "Watch" }[doc.slug] ?? "Read"} ${doc.title}`);
     button.append(Object.assign(document.createElement("span"), { className: "arrow", textContent: "→" }));
     button.lastChild.setAttribute("aria-hidden", "true");
     card.append(button);

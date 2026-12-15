@@ -80,6 +80,8 @@ The app shows up as **Smartlead.ai**. Smartlead says the change takes about 10 m
 
 Repeat for every mailbox. Each one has to be connected on its own, even within the same Workspace account.
 
+> **Video:** watch [Part V](videos.md#part-v-setting-up-instantly-oauth-and-email-warmups) of the walkthrough for this in Instantly.
+
 ### Apollo
 
 1. In Apollo, go to **Settings**, **Outbound**, **Domains & Mailboxes**, and switch to the **Mailboxes only** view.

@@ -2,6 +2,8 @@
 
 Step by step: add each sending domain to your Google Workspace account, create its 2 mailboxes, and publish the DNS records in Cloudflare that let Gmail deliver and sign its email.
 
+> **Video:** watch [Part I](videos.md#part-i-connecting-google-workspace-to-godaddy) and [Part II](videos.md#part-ii-setting-up-google-workspace-dns-and-verification) of the walkthrough.
+
 ## How it's set up
 
 Everything lives in **one Google Workspace account**, the one on your main domain. Each sending domain joins it as a **secondary domain** with its own 2 mailboxes.

@@ -43,7 +43,10 @@ function styleSteps(root) {
 
 function buildToc(root) {
   const list = document.getElementById("toc-list");
-  for (const h2 of root.querySelectorAll("h2")) {
+  // List the ## sections; a page with fewer than two lists its ### parts instead.
+  const h2s = root.querySelectorAll("h2");
+  const headings = h2s.length >= 2 ? h2s : root.querySelectorAll("h3");
+  for (const h2 of headings) {
     const a = Object.assign(document.createElement("a"), { href: `#${h2.id}` });
     const num = h2.querySelector(".step-num");
     if (num) a.append(Object.assign(document.createElement("span"), { className: "toc-num", textContent: num.textContent }));

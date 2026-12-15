@@ -2,6 +2,8 @@
 
 Step by step: send anyone who visits a sending domain to your main website, for every sending domain at once, with Cloudflare's Bulk Redirects.
 
+> **Video:** watch [Part IV](videos.md#part-iv-cloudflare-bulk-redirects) of the walkthrough.
+
 ## Why redirect, and why in bulk
 
 Prospects who get a cold email often look up the sender's domain. If getacmeoutreach.com shows an error or a parked page, it looks fake. Redirecting it to acme-outreach.com, the main website, shows a real company instead.

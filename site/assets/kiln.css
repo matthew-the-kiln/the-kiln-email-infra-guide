@@ -387,6 +387,7 @@ button.row-head:hover .row-marker { border-color: var(--kiln-ink); }
 .doc-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
 @media (min-width: 980px) {
   .doc-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 56px; }
+  .doc-layout:has(> .toc[hidden]) { grid-template-columns: minmax(0, 1fr); }
   .toc { position: sticky; top: 24px; }
 }
 .toc { padding: 18px 18px 14px; display: grid; gap: 10px; }
@@ -497,3 +498,12 @@ a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
   border: 1px solid rgb(from var(--status-pass-line) r g b / 0.35); border-radius: 999px; padding: 4px 10px;
 }
 .tab-panel > .panel-tool + * { margin-top: 12px; }
+
+/* ---- Embedded Loom videos ---- */
+.video { margin: 14px 0 0; display: grid; gap: 8px; }
+.video-frame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--kiln-paper-raised); border: 1px solid var(--kiln-line); border-radius: var(--kiln-radius);
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { font-size: 14px; }

@@ -15,6 +15,8 @@ Read them in this order:
 5. [Redirecting sending domains in bulk](docs/redirects.md): sending visitors of every sending domain to the main website with Cloudflare Bulk Redirects
 6. [Connecting mailboxes to your sending tool](docs/connecting-mailboxes.md): connecting each mailbox to Instantly, Apollo or Smartlead with Google sign-in (OAuth)
 
+To watch instead, [Video walkthroughs](docs/videos.md) has a recorded walkthrough for most of the setup, and each guide links to its part.
+
 And for reference:
 
 - [Glossary](docs/glossary.md): 22 terms. The core six (DNS, MX, TXT, SPF, DKIM and DMARC) each get an analogy, a diagram, an example record and a common mistake.
@@ -55,6 +57,8 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `> **Tip:** ...` or `> **Our take:** ...` | A teal tip box |
 | `> **Watch out:** ...` or `> **Common mistake:** ...` | An amber warning box |
 | `<!-- tabs -->`, then `### Instantly`, `### Apollo`... then `<!-- /tabs -->` | Tool-specific parts. One picker per page (placed at `<!-- tab-picker -->`, or before the first tabbed part) switches every one of them at once. The choice is remembered, and `#apollo` selects that tool. On GitHub the sections read one after another. |
+| A line that's only a Loom link, like `[Watch on Loom](https://www.loom.com/share/...)` | An embedded video player, with an "Open in Loom" link under it |
+| `> **Video:** ...` | A teal box, for pointing a guide at its video |
 | `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
 | Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
 | `> **Unverified:** ...` | An amber box on the page, and an "Unverified" badge on the home page card. Use it for guides nobody has run end to end yet. |

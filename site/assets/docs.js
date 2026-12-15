@@ -4,7 +4,7 @@
 import { Marked } from "https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.esm.js";
 
 /** Docs listed on the home page, in reading order, by file name in docs/ (without .md). */
-export const DOCS = ["choosing-domains", "buying-domains", "adding-domains", "google-workspace", "redirects", "connecting-mailboxes", "glossary"];
+export const DOCS = ["choosing-domains", "buying-domains", "adding-domains", "google-workspace", "redirects", "connecting-mailboxes", "videos", "glossary"];
 
 // docs/ sits two levels above this file (site/assets/docs.js), so the same URL
 // works on GitHub Pages (user.github.io/<repo>/...) and on a local server.
@@ -55,7 +55,7 @@ function rewriteLinks(root) {
 function styleCallouts(root) {
   for (const quote of root.querySelectorAll("blockquote")) {
     const label = quote.querySelector("p > strong:first-child")?.textContent ?? "";
-    quote.classList.add(/^(tip|our take|note)\b/i.test(label) ? "callout-tip" : "callout-warn");
+    quote.classList.add(/^(tip|our take|note|video)\b/i.test(label) ? "callout-tip" : "callout-warn");
   }
 }
 
@@ -84,7 +84,42 @@ export function renderBlocks(tokens) {
     wrap.append(table);
   }
   addCopyButtons(tpl.content);
+  embedLoomVideos(tpl.content);
   return tpl.content;
+}
+
+// A paragraph that's only a Loom share link becomes an embedded player, with
+// the link kept underneath. On GitHub it stays a plain link.
+const LOOM = /^https:\/\/(?:www\.)?loom\.com\/share\/([a-f0-9]{16,})/i;
+
+function embedLoomVideos(root) {
+  for (const p of root.querySelectorAll("p")) {
+    const links = p.querySelectorAll("a");
+    if (links.length !== 1 || p.textContent.trim() !== links[0].textContent.trim()) continue;
+    const m = links[0].getAttribute("href").match(LOOM);
+    if (!m) continue;
+    // Title the player after the nearest heading above it.
+    let prev = p.previousElementSibling;
+    while (prev && !/^H[23]$/.test(prev.tagName)) prev = prev.previousElementSibling;
+    const title = prev?.textContent ?? "Loom video";
+    const figure = document.createElement("figure");
+    figure.className = "video";
+    const frame = document.createElement("div");
+    frame.className = "video-frame";
+    const iframe = Object.assign(document.createElement("iframe"), {
+      src: `https://www.loom.com/embed/${m[1]}`,
+      title: title.trim(),
+      loading: "lazy",
+      allowFullscreen: true,
+    });
+    iframe.setAttribute("allow", "fullscreen; picture-in-picture");
+    frame.append(iframe);
+    const caption = document.createElement("figcaption");
+    const open = Object.assign(document.createElement("a"), { href: links[0].href, textContent: "Open in Loom", target: "_blank", rel: "noopener" });
+    caption.append(open);
+    figure.append(frame, caption);
+    p.replaceWith(figure);
+  }
 }
 
 // Copy and done icons for the code-block button (drawn in currentColor).
