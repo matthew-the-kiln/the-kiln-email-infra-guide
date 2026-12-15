@@ -107,7 +107,8 @@ function embedLoomVideos(root) {
     const frame = document.createElement("div");
     frame.className = "video-frame";
     const iframe = Object.assign(document.createElement("iframe"), {
-      src: `https://www.loom.com/embed/${m[1]}`,
+      // Hide Loom's top bar (title, views, copy-link and open-in-new-tab icons).
+      src: `https://www.loom.com/embed/${m[1]}?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true`,
       title: title.trim(),
       loading: "lazy",
       allowFullscreen: true,
@@ -115,7 +116,10 @@ function embedLoomVideos(root) {
     iframe.setAttribute("allow", "fullscreen; picture-in-picture");
     frame.append(iframe);
     const caption = document.createElement("figcaption");
-    const open = Object.assign(document.createElement("a"), { href: links[0].href, textContent: "Open in Loom", target: "_blank", rel: "noopener" });
+    const open = Object.assign(document.createElement("a"), { href: links[0].href, className: "btn-secondary", textContent: "Open in Loom ", target: "_blank", rel: "noopener" });
+    open.append(Object.assign(document.createElement("span"), { className: "arrow", textContent: "↗" }));
+    open.lastChild.setAttribute("aria-hidden", "true");
+    open.setAttribute("aria-label", `Open ${title.trim()} in Loom (new tab)`);
     caption.append(open);
     figure.append(frame, caption);
     p.replaceWith(figure);
