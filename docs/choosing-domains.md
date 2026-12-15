@@ -4,11 +4,15 @@ What to call the domains you send cold email from, and which ending to buy, so p
 
 Examples use a made-up company, Acme Outreach, whose website and everyday email live on acme-outreach.com.
 
-## Why outbound gets its own domains
+## Why buy separate sending domains
 
-Every cold email puts the sending domain's [reputation](glossary.md#sender-reputation) on the line. If spam complaints or bounces climb, that domain starts landing in spam, and you don't want that to be the domain your customers, invoices and team email use.
+**Cold email can hurt a domain's reputation, so it never goes out from the company's main domain.**
 
-So cold email goes out from a few separate domains that look like the brand. If one gets burned, you retire it and the main domain never notices. Anyone who visits a sending domain gets forwarded to the main website.
+Every cold email puts the sending domain's [reputation](glossary.md#sender-reputation) on the line. If spam complaints or bounces climb, mail from that domain starts landing in spam. On the main domain, that would mean customer replies, invoices and the team's everyday email landing in spam too.
+
+So cold email goes out from a few separate domains that look like the brand. Anyone who visits one gets forwarded to the main website.
+
+There's a second benefit: a sending domain can be replaced. If one gets burned, you retire it and switch to a spare, and the main domain never notices. The main domain is the one you can't swap out.
 
 ```mermaid
 flowchart LR
