@@ -2,9 +2,11 @@
 // Each row is a <button aria-expanded> that controls a region, so it works with
 // Tab, Enter and Space out of the box.
 
-// Marker-style arrow (the brand's "look here" mark), curving back at the term's name.
-const ARROW =
-  '<svg viewBox="0 0 52 28" width="52" height="28"><path d="M49 21 C 38 5, 20 3, 7 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M15 6.5 L 5.5 13.5 L 15.5 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Marker-style arrows (the brand's "look here" mark).
+const arrow = (d, head) =>
+  `<svg viewBox="0 0 52 28" width="52" height="28"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="${head}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ARROW_RIGHT = arrow("M3 21 C 14 5, 32 3, 45 13", "M37 6.5 L 46.5 13.5 L 36.5 19");
+const ARROW_LEFT = arrow("M49 21 C 38 5, 20 3, 7 13", "M15 6.5 L 5.5 13.5 L 15.5 19");
 
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -100,22 +102,37 @@ export function createAccordion(groups) {
     r.article.scrollIntoView({ block: "start" });
   }
 
-  // A short highlight plus a hand-drawn "Here it is" arrow next to the term's
-  // name, both fading out, so the row you were sent to is easy to spot.
+  // A short highlight plus a hand-drawn "Here it is" arrow, both fading out,
+  // so the row you were sent to is easy to spot. The arrow sits in the page
+  // margin left of the card when there's room (desktop), otherwise beside the
+  // term's name inside the card (phones).
   function flash(article) {
-    article.querySelector(".row-pointer")?.remove();
-    const name = article.querySelector(".row-name");
+    document.querySelectorAll(".row-pointer").forEach((p) => p.remove());
     article.classList.remove("is-flash");
     void article.offsetWidth; // restart the animation if the same row is linked twice
     article.classList.add("is-flash");
     article.addEventListener("animationend", (e) => { if (e.target === article) article.classList.remove("is-flash"); });
 
-    const pointer = el("span", { className: "row-pointer" });
+    const margin = article.getBoundingClientRect().left;
+    const outside = margin >= 64; // room for the arrow in the margin
+    const pointer = el("span", { className: `row-pointer ${outside ? "is-outside" : "is-inside"}` });
     pointer.setAttribute("aria-hidden", "true");
-    pointer.innerHTML = ARROW;
-    pointer.append(el("span", { className: "row-pointer-label", textContent: "Here it is" }));
+    pointer.innerHTML = outside ? ARROW_RIGHT : ARROW_LEFT;
+    const label = el("span", { className: "row-pointer-label", textContent: "Here it is" });
+    if (outside) pointer.prepend(label);
+    else pointer.append(label);
     pointer.addEventListener("animationend", () => pointer.remove(), { once: true });
-    name.append(pointer);
+    (outside ? article : article.querySelector(".row-name")).append(pointer);
+    // Keep the arrow, drop the label, if the label would run off screen or into
+    // the card's +/- button. (Measured with offset sizes, which ignore the slide-in.)
+    if (outside) {
+      if (label.offsetWidth + 6 + 10 > margin - 4) label.remove();
+    } else {
+      const name = article.querySelector(".row-name");
+      const marker = article.querySelector(".row-marker");
+      const room = (marker?.offsetLeft ?? article.clientWidth) - (name.offsetLeft + name.offsetWidth);
+      if (10 + pointer.offsetWidth > room - 8) label.remove();
+    }
   }
   window.addEventListener("hashchange", openFromHash);
 
