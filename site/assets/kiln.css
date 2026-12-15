@@ -212,8 +212,33 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
   }
 }
 .row.is-flash { animation: row-flash 2.6s ease-out; }
+
+/* "Here it is" arrow beside the name of a deep-linked row. */
+.row-name { position: relative; justify-self: start; }
+.row-pointer {
+  position: absolute; left: calc(100% + 10px); top: 50%;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--kiln-accent); pointer-events: none;
+  animation: row-pointer 3.6s ease-out forwards;
+}
+.row-pointer svg { display: block; overflow: visible; flex-shrink: 0; }
+.row-pointer-label {
+  font-family: var(--kiln-font-mono); font-weight: 700; font-size: 12px;
+  letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+}
+@media (max-width: 560px) { .row-pointer-label { display: none; } }
+@keyframes row-pointer {
+  0% { opacity: 0; transform: translate(10px, -50%); }
+  10% { opacity: 1; transform: translate(0, -50%); }
+  25% { transform: translate(6px, -50%); }
+  40% { transform: translate(0, -50%); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0, -50%); }
+}
 /* Reduced motion: hold the highlight, then drop it, with no fade. */
-@media (prefers-reduced-motion: reduce) { .row.is-flash { animation-timing-function: steps(1, end); } }
+@media (prefers-reduced-motion: reduce) {
+  .row.is-flash, .row-pointer { animation-timing-function: steps(1, end); }
+}
 .row-heading { font: inherit; letter-spacing: normal; line-height: inherit; }
 .row-head {
   display: flex; gap: 16px; align-items: flex-start; justify-content: space-between;

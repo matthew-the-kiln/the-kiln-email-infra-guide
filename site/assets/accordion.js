@@ -2,6 +2,10 @@
 // Each row is a <button aria-expanded> that controls a region, so it works with
 // Tab, Enter and Space out of the box.
 
+// Marker-style arrow (the brand's "look here" mark), curving back at the term's name.
+const ARROW =
+  '<svg viewBox="0 0 52 28" width="52" height="28"><path d="M49 21 C 38 5, 20 3, 7 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M15 6.5 L 5.5 13.5 L 15.5 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children.filter((c) => c != null));
@@ -92,16 +96,26 @@ export function createAccordion(groups) {
       applySearch();
     }
     setOpen(id, true);
-    r.article.scrollIntoView({ block: "start" });
     flash(r.article);
+    r.article.scrollIntoView({ block: "start" });
   }
 
-  // A short highlight that fades, so the row you were sent to is easy to spot.
+  // A short highlight plus a hand-drawn "Here it is" arrow next to the term's
+  // name, both fading out, so the row you were sent to is easy to spot.
   function flash(article) {
+    article.querySelector(".row-pointer")?.remove();
+    const name = article.querySelector(".row-name");
     article.classList.remove("is-flash");
     void article.offsetWidth; // restart the animation if the same row is linked twice
     article.classList.add("is-flash");
-    article.addEventListener("animationend", () => article.classList.remove("is-flash"), { once: true });
+    article.addEventListener("animationend", (e) => { if (e.target === article) article.classList.remove("is-flash"); });
+
+    const pointer = el("span", { className: "row-pointer" });
+    pointer.setAttribute("aria-hidden", "true");
+    pointer.innerHTML = ARROW;
+    pointer.append(el("span", { className: "row-pointer-label", textContent: "Here it is" }));
+    pointer.addEventListener("animationend", () => pointer.remove(), { once: true });
+    name.append(pointer);
   }
   window.addEventListener("hashchange", openFromHash);
 
