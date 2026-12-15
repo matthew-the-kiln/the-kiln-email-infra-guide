@@ -53,6 +53,7 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `> **Watch out:** ...` or `> **Common mistake:** ...` | An amber warning box |
 | `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
 | Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
+| `> **Unverified:** ...` | An amber box on the page, and an "Unverified" badge on the home page card. Use it for guides nobody has run end to end yet. |
 | `**Previous:** [Choosing sending domains](choosing-domains.md)` and `**Next:** [...](...)` | Previous and Next cards at the bottom of the page. A Next with no link, like `**Next:** Setting up DNS records (coming soon)`, shows as a quiet "coming soon" card. |
 | Anything after a `---` line | The page footer, for the date facts were last checked |
 

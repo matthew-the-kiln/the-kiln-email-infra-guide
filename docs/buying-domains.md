@@ -2,6 +2,8 @@
 
 Step by step: register your sending domains with Cloudflare, so each domain and its DNS live in one account.
 
+> **Unverified:** these steps come from Cloudflare's docs and haven't been run end to end by the team yet. Expect small differences in the dashboard, and flag anything that doesn't match.
+
 If you haven't picked names yet, start with [Choosing sending domains](choosing-domains.md).
 
 ## Why Cloudflare

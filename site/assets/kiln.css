@@ -152,8 +152,10 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 
 /* ---- Home ---- */
 .doc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-.doc-card { display: grid; gap: 8px; padding: 22px; grid-template-rows: auto auto 1fr auto; }
-.doc-card .btn-primary { justify-self: start; margin-top: 10px; }
+.doc-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px; }
+.doc-card .doc-intro { margin-bottom: 10px; }
+/* The button sits at the bottom, so buttons line up across a row of cards. */
+.doc-card .btn-primary { margin-top: auto; }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
   font: inherit; font-size: 15px; font-weight: 600; text-decoration: none;

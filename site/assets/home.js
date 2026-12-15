@@ -14,6 +14,11 @@ try {
       ["doc-intro", doc.intro],
     ];
     for (const [className, text] of parts) card.append(Object.assign(document.createElement("span"), { className, textContent: text }));
+    if (doc.unverified) {
+      const badge = Object.assign(document.createElement("span"), { className: "status status-fail doc-badge", textContent: "Unverified" });
+      badge.title = "Steps not yet run end to end by the team";
+      card.querySelector(".kiln-kicker").after(badge);
+    }
     const button = Object.assign(document.createElement("a"), {
       href: pageUrl(doc.slug),
       className: "btn-primary",

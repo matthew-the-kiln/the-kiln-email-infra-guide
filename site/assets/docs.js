@@ -173,7 +173,9 @@ export function docSummary(source) {
   const tokens = md.lexer(source);
   const h1 = tokens.find((t) => t.type === "heading" && t.depth === 1);
   const intro = tokens.find((t) => t.type === "paragraph");
-  return { title: h1 ? plainText(h1.text) : "", intro: intro ? plainText(intro.text) : "" };
+  // A "> **Unverified:** ..." callout marks a guide nobody has run end to end yet.
+  const unverified = tokens.some((t) => t.type === "blockquote" && /^\*\*unverified:?\*\*/i.test(t.text.trim()));
+  return { title: h1 ? plainText(h1.text) : "", intro: intro ? plainText(intro.text) : "", unverified };
 }
 
 /**
