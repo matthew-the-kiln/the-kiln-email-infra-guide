@@ -83,7 +83,61 @@ export function renderBlocks(tokens) {
     table.replaceWith(wrap);
     wrap.append(table);
   }
+  addCopyButtons(tpl.content);
   return tpl.content;
+}
+
+// A "Copy" button on every code block (records, commands), not on diagrams.
+function addCopyButtons(root) {
+  for (const pre of root.querySelectorAll("pre:not(.mermaid-source)")) {
+    const wrap = document.createElement("div");
+    wrap.className = "code-block";
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "copy-btn", textContent: "Copy" });
+    button.setAttribute("aria-label", "Copy code");
+    const status = Object.assign(document.createElement("span"), { className: "visually-hidden" });
+    status.setAttribute("aria-live", "polite");
+    let timer;
+    button.addEventListener("click", async () => {
+      const ok = await copyText(pre.textContent.replace(/\n$/, ""));
+      button.textContent = ok ? "Copied" : "Press Cmd+C";
+      button.classList.toggle("is-done", ok);
+      status.textContent = ok ? "Copied to clipboard" : "";
+      if (!ok) selectText(pre);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.textContent = "Copy";
+        button.classList.remove("is-done");
+        status.textContent = "";
+      }, 1800);
+    });
+    pre.replaceWith(wrap);
+    wrap.append(pre, button, status);
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers, or pages not served over https: fall back to a hidden textarea.
+    const area = Object.assign(document.createElement("textarea"), { value: text });
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand?.("copy") ?? false;
+    area.remove();
+    return ok;
+  }
+}
+
+function selectText(node) {
+  const range = document.createRange();
+  range.selectNodeContents(node);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
 }
 
 /**

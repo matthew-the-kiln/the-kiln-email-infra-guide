@@ -441,3 +441,21 @@ a.pager-previous:hover .pager-arrow { transform: translateX(-3px); }
   .pager { grid-template-columns: 1fr; }
   .pager-previous, .pager-next { grid-column: 1; }
 }
+
+/* ---- Copy button on code blocks ---- */
+.code-block {
+  display: flex; align-items: flex-start; margin: 16px 0 0; min-width: 0;
+  background: var(--kiln-paper); border: 1px solid var(--kiln-line); border-radius: var(--kiln-radius);
+}
+/* The code scrolls on its own; the button sits beside it and never covers text. */
+.prose .code-block > pre { flex: 1; min-width: 0; margin: 0; border: 0; background: none; }
+.copy-btn {
+  flex-shrink: 0; margin: 8px 8px 8px 6px;
+  font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1;
+  color: var(--kiln-ink); background: var(--kiln-paper-raised);
+  border: 1px solid var(--kiln-line); border-radius: var(--kiln-radius);
+  padding: 7px 10px; cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--kiln-ink); }
+.copy-btn.is-done { color: var(--status-pass-text); background: var(--status-pass-bg); border-color: rgb(from var(--status-pass-line) r g b / 0.35); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
