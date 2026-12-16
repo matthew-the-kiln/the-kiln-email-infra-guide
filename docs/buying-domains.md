@@ -2,8 +2,6 @@
 
 Step by step: register your sending domains with Cloudflare, so each domain and its DNS live in one account.
 
-> **Unverified:** these steps come from Cloudflare's docs and haven't been run end to end by the team yet. Expect small differences in the dashboard, and flag anything that doesn't match.
-
 If you haven't picked names yet, start with [Choosing sending domains](choosing-domains.md).
 
 ## Why Cloudflare
@@ -19,7 +17,7 @@ The tradeoff: while a domain is registered with Cloudflare, you can't point it a
 - **A Cloudflare account with a verified email address.** Cloudflare won't register domains without one.
 - **The account that should own the domains.** Decide this first. Moving domains to another account later means a transfer, and new domains can't be transferred anywhere for 60 days.
 - **Your list of names**, checked against [the checklist](choosing-domains.md#checklist-before-you-buy).
-- **The registrant's contact details:** first and last name, email, phone, street address, city, state, country and postal code. They must be accurate: wrong details can get the domain suspended or cancelled.
+- **The registrant's contact details** (name, email, phone, address). Keep them accurate: wrong details can get the domain suspended or cancelled.
 - **A way to pay.** The price for each domain shows when you search and at checkout.
 
 ## Step 1: Search for the domain
@@ -39,31 +37,18 @@ Most endings can be registered for up to 10 years. Some have their own limits: .
 
 Our take: register sending domains for 1 year. If one gets burned and you retire it, you haven't paid for years you won't use.
 
-## Step 3: Enter the contact details
+## Step 3: Check out
 
-Fill in the registrant's details:
+1. Fill in the registrant's contact details. Use plain English letters only: accents and other scripts are rejected.
+2. Under **Payment**, choose how to pay.
+3. Read and accept the agreements.
+4. Select **Complete purchase**. Registration can take up to 30 seconds.
 
-| Field | Required |
-| --- | --- |
-| First name, last name | Yes, at least 2 letters each |
-| Email | Yes |
-| Phone | Yes, with country code, numbers only |
-| Address 1, city, state, country, postal code | Yes |
-| Organization, address 2, extension | No |
-
-Use plain English letters only (no accents or other scripts).
-
-## Step 4: Pay and complete the purchase
-
-1. Under **Payment**, choose how to pay.
-2. Read and accept the agreements.
-3. Select **Complete purchase**. Registration can take up to 30 seconds.
-
-Repeat steps 1 to 4 for each domain. The checkout covers one domain at a time.
+Repeat steps 1 to 3 of this guide (search, pick, check out) for each domain. The checkout covers one domain at a time.
 
 > **Watch out:** bought the wrong name? If you delete a domain within 5 days of registering it, it's released right away. After that, it goes into a redemption period instead.
 
-## Step 5: Check the settings
+## Step 4: Check the settings
 
 Open the domain from **Manage domains** and check:
 
@@ -73,7 +58,7 @@ Open the domain from **Manage domains** and check:
 
 > **Watch out:** renewals are final and Cloudflare doesn't refund them. If you're retiring a domain, turn auto-renew off at least 30 days before it expires.
 
-## Step 6: Write down what you bought
+## Step 5: Write down what you bought
 
 Keep one list of every sending domain, so renewals and retirements don't surprise anyone:
 

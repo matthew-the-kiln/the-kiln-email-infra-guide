@@ -70,6 +70,12 @@ function rewriteLinks(root) {
   for (const a of root.querySelectorAll("a[href]")) {
     const m = a.getAttribute("href").match(MD_LINK);
     if (m) a.href = pageUrl(m[1], m[2] ?? "");
+    // Links to other sites (vendor docs in the footers, tools, videos) open in a new tab,
+    // so the reader keeps their place in the guide.
+    else if (/^https?:\/\//i.test(a.getAttribute("href")) && new URL(a.href).origin !== location.origin) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
   }
 }
 

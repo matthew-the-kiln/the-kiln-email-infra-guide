@@ -1,6 +1,6 @@
 # Working on the guide
 
-How to run, deploy and edit the email infrastructure guide. For the guide itself, see the [README](README.md).
+How to run and edit the email infrastructure guide. For the guide itself, see the [README](README.md).
 
 ## Running the site
 
@@ -15,27 +15,6 @@ python3 -m http.server 8000
 Then open http://localhost:8000. The root page forwards to `site/`, which lists the docs. Guides open at `/site/doc/?d=<name>` (for example `?d=buying-domains`), and the glossary at `/site/glossary/`, where a link like `/site/glossary/#spf` opens the SPF row.
 
 Two libraries load from jsDelivr at pinned versions: [marked](https://marked.js.org) 18.4.2 (Markdown) and [Mermaid](https://mermaid.js.org) 12.4.1 (diagrams, loaded only when a diagram is first opened). Fonts come from Google Fonts.
-
-## Deploying to Cloudflare Pages
-
-The site is static, so Cloudflare Pages serves the repo as it is, with no build. The free plan is enough.
-
-1. In the Cloudflare dashboard, go to **Workers & Pages**, **Create**, **Pages**, **Connect to Git**, and pick this repo.
-2. Production branch: `main`. Framework preset: **None**.
-3. Build command: leave it **blank**. Build output directory: `/` (the repo root, since the site loads `docs/` from beside `site/`).
-4. Save and deploy. The guide is then at `https://<project>.pages.dev/`, and every push to `main` redeploys it. Pull requests get their own preview URL.
-
-[`_headers`](_headers) at the root serves the Markdown and `llms.txt` as UTF-8 text, so they read cleanly in a browser and for AI agents. It isn't served itself.
-
-**Who can see it:** a `pages.dev` site is public, even though this repo is private. To keep it to the team, put it behind Cloudflare Access (Zero Trust, free for up to 50 users) with a rule allowing your company's email domain.
-
-All paths in the site are relative, so it also works on a custom domain or a sub-path.
-
-## For AI agents
-
-[`llms.txt`](llms.txt) at the root lists every doc with a one-line summary, in reading order, for agents that read the guide. Keep it in step with `HOME` in `site/assets/docs.js` when you add or rename a guide.
-
-The docs are the source of truth. An agent answering email infrastructure questions should read them first, then check the vendor pages in each guide's footer for anything that has changed since the date there.
 
 ## Writing a guide
 
@@ -53,11 +32,12 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `> **Video:** ...` | A boxed video card with a play tile, for pointing a guide at its video. Links inside it get a small ▶. |
 | `- [ ] Item` | A checklist (tickable on the site, nothing is saved) |
 | Links like `[SPF](glossary.md#spf)` | Work on GitHub and on the site, where they open the right page or glossary row |
+| Links to other sites, like the vendor pages in a footer | Open in a new tab on the site |
 | `> **Unverified:** ...` | An amber box on the page, and an "Unverified" badge on the home page card. Use it for guides nobody has run end to end yet. |
 | `**Previous:** [Choosing sending domains](choosing-domains.md)` and `**Next:** [...](...)` | Previous and Next cards at the bottom of the page. A Next with no link, like `**Next:** Setting up DNS records (coming soon)`, shows as a quiet "coming soon" card. |
 | Anything after a `---` line | The page footer, for the date facts were last checked |
 
-To add a guide, put the `.md` file in `docs/`, add its name to `HOME` in `site/assets/docs.js`, and add it to [`llms.txt`](llms.txt). That list sets the home page: numbered steps in reading order (a step with two names shows them side by side as either/or), then the reference pages. A guide with a `> **Video:**` box gets a "Video" tag on its card. Each guide's card and page show a reading time, worked out from its word count at 200 words a minute.
+To add a guide, put the `.md` file in `docs/`, add its name to `HOME` in `site/assets/docs.js` and add it to the README's reading list. That list sets the home page: numbered steps in reading order (a step with two names shows them side by side as either/or), then the reference pages. A guide with a `> **Video:**` box gets a "Video" tag on its card. Each guide's card and page show a reading time, worked out from its word count at 200 words a minute.
 
 ## Editing the glossary
 
@@ -82,8 +62,8 @@ Copy rules (from the Ink & Kiln voice guide): sentence case, no em-dashes, no bu
 
 ```text
 index.html                   forwards to site/
-_headers                     Cloudflare Pages: serve .md and llms.txt as UTF-8 text
-llms.txt                     the docs listed for AI agents
+CLAUDE.md                    which files to update together when content changes
+_headers                     Cloudflare Pages: serve .md as UTF-8 text
 docs/                        Markdown, the single source of truth
 site/
   index.html                 home page (list of docs)

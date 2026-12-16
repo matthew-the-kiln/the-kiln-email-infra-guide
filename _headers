@@ -1,8 +1,5 @@
-# Cloudflare Pages: serve the Markdown docs and llms.txt as UTF-8 text,
-# so they read cleanly in a browser and for AI agents.
+# Cloudflare Pages: serve the Markdown docs as UTF-8 text, so they read cleanly in a browser.
 /docs/*
   Content-Type: text/markdown; charset=utf-8
-/llms.txt
-  Content-Type: text/plain; charset=utf-8
 /README.md
   Content-Type: text/markdown; charset=utf-8
