@@ -12,7 +12,7 @@ const doc = guide(slug);
 ---
 <Base title={`${doc.title} · Email infrastructure guide · The Kiln`} description={doc.title} footerHtml={doc.footerHtml}>
   <!-- Without JavaScript every tool's steps show, so the picker has nothing to do. -->
-  <noscript><style>.tab-picker { display: none; }</style></noscript>
+  <noscript><style>.tab-picker { display: none; } .tab-panel[hidden] { display: block !important; }</style></noscript>
 
   <header class="hero">
     <div class="hero-row">

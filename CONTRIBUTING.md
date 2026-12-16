@@ -13,6 +13,7 @@ npm install      # once
 npm run dev      # live preview at http://localhost:4321, reloads as you edit docs/
 npm run build    # builds the site into dist/
 npm run preview  # serves dist/ to check the build
+npm run check    # builds, then fails on any broken internal link or #anchor
 ```
 
 Pages live at clean addresses: the home page at `/`, each guide at `/<name>/` (for example `/buying-domains/`), and the glossary at `/glossary/`, where `/glossary/#spf` opens the SPF row.
@@ -67,6 +68,7 @@ Copy rules (from the Ink & Kiln voice guide): sentence case, no em-dashes, no bu
 CLAUDE.md                    which files to update together when content changes
 docs/                        Markdown, the single source of truth
 astro.config.mjs             Astro settings (static site, clean URLs)
+scripts/check-links.mjs      the link and anchor check behind npm run check
 package.json                 npm scripts and pinned versions (astro, marked, linkedom)
 src/
   lib/content.mjs            reads docs/*.md at build time: Markdown to HTML, steps,

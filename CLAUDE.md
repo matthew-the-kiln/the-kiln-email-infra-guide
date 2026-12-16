@@ -29,6 +29,8 @@ you updated, or that none needed it.
 
 ## Check before finishing
 
-Run `npm run build`: it fails on a broken doc. Then `npm run dev` and open the pages you
-changed at http://localhost:4321. A guide is at `/<name>/`, the glossary at `/glossary/`.
-Check the home page too if a title, summary or the guide list changed.
+Run `npm run check`: it builds the site and fails if any internal link, `#anchor` or search
+result points at something that doesn't exist (for example after renaming a heading). Then
+`npm run dev` and open the pages you changed at http://localhost:4321. A guide is at
+`/<name>/`, the glossary at `/glossary/`. Check the home page too if a title, summary or the
+guide list changed.

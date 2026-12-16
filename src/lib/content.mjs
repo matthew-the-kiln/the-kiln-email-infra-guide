@@ -380,7 +380,8 @@ function styleSteps(root) {
 //                        before the first tabbed part)
 //   <!-- tabs --> ### Instantly ... ### Apollo ... <!-- /tabs -->
 // Here the panels and picker are built; choosing a tool happens in the page
-// script. Without JavaScript every panel stays visible, like on GitHub.
+// script. Without JavaScript every panel shows (a noscript style on the page),
+// like on GitHub.
 const isMarker = (node, text) => node.nodeType === COMMENT_NODE && node.textContent.trim().toLowerCase() === text;
 export const tabSlug = (name) => name.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
 
@@ -435,8 +436,14 @@ function buildTabs(root) {
     tab.setAttribute("data-tool", name);
     tab.setAttribute("aria-controls", mine.map((p) => p.panel.id).join(" "));
     tab.innerHTML = `${CHECK}<span>${escapeHtml(name)}</span>`;
+    // The first tool starts selected, so the page doesn't flash every tool's
+    // steps before the script runs (it then applies a remembered choice).
+    const first = name === names[0];
+    tab.setAttribute("aria-selected", String(first));
+    tab.setAttribute("tabindex", first ? "0" : "-1");
     list.append(tab);
     for (const p of mine) {
+      if (!first) p.panel.setAttribute("hidden", "");
       p.panel.setAttribute("aria-labelledby", tab.id);
       p.panel.setAttribute("data-tool", name);
       // A small label at the top of each tool-specific part, so it's clear whose steps these are.
