@@ -70,6 +70,7 @@ docs/                        Markdown, the single source of truth
 astro.config.mjs             Astro settings (static site, clean URLs)
 scripts/check-links.mjs      the link and anchor check behind npm run check
 package.json                 npm scripts and pinned versions (astro, marked, linkedom)
+wrangler.jsonc               Cloudflare: serves dist/ as the site
 src/
   lib/content.mjs            reads docs/*.md at build time: Markdown to HTML, steps,
                              callouts, tabs, video players, glossary rows, search index.
@@ -90,7 +91,7 @@ src/
   styles/kiln.css            Ink & Kiln styles
 public/
   brand/                     Kiln logo, doodle and glaze texture
-  _headers                   Cloudflare Pages: caching for the built files
+  _headers                   Cloudflare: caching for the built files
 ```
 
 The "Try it" simulator at the top of the glossary page is the one site-only extra. It lives in `src/scripts/email-check-simulator.js`.
