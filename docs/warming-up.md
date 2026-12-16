@@ -129,7 +129,7 @@ The mailbox's **Warm Up** tab shows its warmup reputation, and its **Overview** 
 
 <!-- /tabs -->
 
-> **Watch out:** a mailbox whose health won't climb usually has a DNS problem. Check its SPF, DKIM and DMARC records with step 8 of [Setting up Google Workspace](google-workspace.md#step-8-check-everything).
+> **Watch out:** a mailbox whose health won't climb usually has a DNS problem. Check its records with steps 8 and 9 of [Setting up Google Workspace](google-workspace.md#step-8-check-everything): the lookups, then a test email that should show **PASS** for SPF, DKIM and DMARC.
 
 ## Step 4: Start campaigns, keep warmup on
 
