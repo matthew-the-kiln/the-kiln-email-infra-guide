@@ -297,6 +297,30 @@ h1 { font-size: clamp(40px, 7vw, 76px); }
 }
 @media (prefers-reduced-motion: reduce) { .start-term { transition: none; } .start-term:hover { transform: none; } }
 
+/* "Part 1 · Setting up" above a section title. */
+.section-kicker { color: var(--kiln-accent); }
+
+/* A part of the guide that isn't written yet (Monitoring). */
+.soon-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center;
+  padding: 28px 32px; border: 1.5px dashed var(--kiln-line); border-radius: var(--kiln-radius);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgb(183 121 31 / 0.05) 14px 15px),
+    var(--kiln-paper);
+}
+.soon-main { display: grid; gap: 12px; justify-items: start; }
+.soon-intro { margin: 0; font-size: 17px; line-height: 1.5; color: var(--kiln-ink); max-width: 46ch; }
+.soon-terms { display: grid; gap: 10px; }
+.soon-terms .kiln-kicker { margin: 0; }
+.soon-terms ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.soon-term {
+  display: inline-block; padding: 6px 12px; font-size: 14px; text-decoration: none;
+  color: var(--kiln-ink); background: var(--kiln-paper-raised);
+  border: 1px solid var(--kiln-line); border-radius: 999px; transition: border-color 0.15s;
+}
+.soon-term:hover { border-color: var(--status-fail-line); }
+@media (max-width: 860px) { .soon-card { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px; } }
+
 /* ---- Glossary toolbar ---- */
 .glossary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }

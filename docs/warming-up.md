@@ -148,6 +148,8 @@ In Apollo, warmup stops at the end date you set in step 2. Move the end date out
 
 **Previous:** [Forwarding replies from sending mailboxes to reps](forwarding-replies.md)
 
+**Next:** Monitoring (coming soon)
+
 ---
 
 Steps checked on 17 Dec 2026 against Instantly's [Enable warmup](https://help.instantly.ai/en/articles/5975330-how-to-enable-warmup), [Warmup settings](https://help.instantly.ai/en/articles/7988514-warmup-settings), [When your email account is ready for campaigns](https://help.instantly.ai/en/articles/13938078-when-your-email-account-is-ready-for-campaigns) and [Warmup health score](https://help.instantly.ai/en/articles/13939939-warmup-health-score), Apollo's [Use Email Warmup to improve deliverability](https://knowledge.apollo.io/hc/en-us/articles/26772718460045-Use-Email-Warmup-to-Improve-Deliverability), and Smartlead's [Enable AI email account warm-ups](https://helpcenter.smartlead.ai/en/articles/52-how-to-enable-ai-email-account-warm-ups), [Bulk update warmup](https://helpcenter.smartlead.ai/en/articles/269-how-to-bulk-update-warmup-for-mailboxes) and [Daily ramp-up](https://helpcenter.smartlead.ai/en/articles/164-understanding-the-daily-ramp-up-feature-in-smartlead-s-email-warm-up).

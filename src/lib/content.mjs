@@ -37,9 +37,22 @@ export const HOME = [
   },
   {
     id: "set-up",
+    kicker: "Part 1 · Setting up",
     title: "Set it up, step by step",
     numbered: true,
     items: [["choosing-domains"], ["buying-domains", "adding-domains"], ["google-workspace"], ["redirects"], ["connecting-mailboxes"], ["forwarding-replies"], ["warming-up"]],
+  },
+  {
+    // Not written yet: shown as a "coming soon" card. `terms` are Essentials ids
+    // it builds on, shown as links (the build fails if one doesn't exist).
+    id: "monitoring",
+    kicker: "Part 2 · Monitoring",
+    title: "Keep it healthy",
+    comingSoon: {
+      intro: "Guides for after launch: watching the domains and mailboxes you set up, and what to do when one starts to slip.",
+      terms: ["sender-reputation", "inbox-placement", "spam-rate", "hard-bounce", "blacklist"],
+    },
+    items: [],
   },
   {
     id: "reference",

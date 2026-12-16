@@ -41,7 +41,7 @@ Guides are plain Markdown in `docs/`. The site picks up a few conventions:
 | `**Previous:** [Choosing sending domains](choosing-domains.md)` and `**Next:** [...](...)` | Previous and Next cards at the bottom of the page. A Next with no link, like `**Next:** Setting up DNS records (coming soon)`, shows as a quiet "coming soon" card. |
 | Anything after a `---` line | The page footer, for the date facts were last checked |
 
-To add a guide, put the `.md` file in `docs/`, add its name to `HOME` in `src/lib/content.mjs` and add it to the README's reading list. Its page appears at `/<name>/` on the next build. That list sets the home page: the featured Essentials card first, then numbered steps in reading order (a step with two names shows them side by side as either/or), then the videos. A guide with a `> **Video:**` box gets a "Video" tag on its card. Each guide's card and page show a reading time, worked out from its word count at 200 words a minute.
+To add a guide, put the `.md` file in `docs/`, add its name to `HOME` in `src/lib/content.mjs` and add it to the README's reading list. Its page appears at `/<name>/` on the next build. That list sets the home page: the featured Essentials card first, then the parts of the guide: Part 1, Setting up, as numbered steps in reading order (a step with two names shows them side by side as either/or), and Part 2, Monitoring, as a "coming soon" card until its guides exist (its `comingSoon` entry in `HOME` holds the text and the Essentials terms it links to). Then the videos. A guide with a `> **Video:**` box gets a "Video" tag on its card. Each guide's card and page show a reading time, worked out from its word count at 200 words a minute.
 
 ## Editing Essentials
 

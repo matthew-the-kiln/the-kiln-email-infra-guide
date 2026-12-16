@@ -27,6 +27,11 @@ const card = (slug: string) => {
 const essentials = parseGlossary();
 const allTerms = essentials.groups.flatMap((g) => g.terms);
 const coreTerms = allTerms.filter((t) => t.analogyHtml);
+const termById = (id: string) => {
+  const t = allTerms.find((x) => x.id === id);
+  if (!t) throw new Error(`HOME: "${id}" isn't a term in docs/essentials.md`);
+  return t;
+};
 
 const sections = HOME.map((s) => ({ ...s, steps: s.items.map((options) => options.map(card)) }));
 type Card = ReturnType<typeof card>;
@@ -83,9 +88,35 @@ type Card = ReturnType<typeof card>;
           </section>
         );
       }
+      if (section.comingSoon) {
+        const terms = section.comingSoon.terms.map(termById);
+        return (
+          <section class="home-section" aria-labelledby={section.id}>
+            <div class="home-section-head">
+              {section.kicker && <span class="kiln-kicker section-kicker">{section.kicker}</span>}
+              <h2 id={section.id}>{section.title}</h2>
+            </div>
+            <article class="soon-card">
+              <div class="soon-main">
+                <span class="status status-fail">Coming soon</span>
+                <p class="soon-intro">{section.comingSoon.intro}</p>
+              </div>
+              <div class="soon-terms">
+                <p class="kiln-kicker">Builds on</p>
+                <ul>
+                  {terms.map((t) => (
+                    <li><a class="soon-term" href={pageUrl("essentials", `#${t.id}`)}>{t.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </section>
+        );
+      }
       return (
         <section class="home-section" aria-labelledby={section.id}>
           <div class="home-section-head">
+            {section.kicker && <span class="kiln-kicker section-kicker">{section.kicker}</span>}
             <h2 id={section.id}>{section.title}</h2>
             {section.note && <p class="home-section-note">{section.note}</p>}
             {section.numbered && (

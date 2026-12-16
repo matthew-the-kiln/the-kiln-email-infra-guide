@@ -8,7 +8,11 @@ Everything lives in [`docs/`](docs/) as Markdown. Each file reads on its own, di
 
 Start with [Essentials](docs/essentials.md): 22 terms in plain English. The core six (DNS, MX, TXT, SPF, DKIM and DMARC) each get an analogy, a diagram, an example record and a common mistake. Every guide uses them.
 
-Then read the guides in this order:
+The guides come in two parts.
+
+### Part 1: Setting up
+
+Read these in order:
 
 1. [Choosing sending domains](docs/choosing-domains.md): what to name the domains you send cold email from, and which ending to buy
 2. [Buying domains on Cloudflare](docs/buying-domains.md): registering them, step by step
@@ -18,6 +22,12 @@ Then read the guides in this order:
 6. [Connecting mailboxes to your sending tool](docs/connecting-mailboxes.md): connecting each mailbox to Instantly, Apollo or Smartlead with Google sign-in (OAuth)
 7. [Forwarding replies from sending mailboxes to reps](docs/forwarding-replies.md): copying real replies from each sending mailbox to the rep's own address, without the warmup emails
 8. [Warming up mailboxes](docs/warming-up.md): turning on warmup for every new mailbox with the same settings in each sending tool, and when it's ready for campaigns
+
+### Part 2: Monitoring
+
+Coming soon: guides for after launch, on watching the domains and mailboxes you set up and what to do when one starts to slip.
+
+### Videos
 
 To watch instead, [Video walkthroughs](docs/videos.md) has a recorded walkthrough for most of the setup, and each guide links to its part.
 
