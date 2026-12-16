@@ -136,6 +136,19 @@ v=spf1 include:_spf.google.com ~all
 
 For **Microsoft 365**, the include is `include:spf.protection.outlook.com`, and Microsoft's example ends in `-all` (hard fail): `v=spf1 include:spf.protection.outlook.com -all`. If you send through both, put both includes in one record: `v=spf1 include:_spf.google.com include:spf.protection.outlook.com ~all`.
 
+**The ending: `~all`, `-all` and the others.** The last part of the record says what to do with a server that isn't on the list. The symbol in front of `all` sets how strict it is:
+
+| Ending | Name | What the receiver is told | Use it? |
+| --- | --- | --- | --- |
+| `-all` | Hard fail | Anyone not on the list is not allowed to send. The receiver may reject the email outright. | Strictest. Fine once everything that sends for the domain is listed, but it can bounce forwarded email. |
+| `~all` | Soft fail | Anyone not on the list is probably not allowed. Accept the email, but treat it as suspicious. | **What we use.** Google recommends it. |
+| `?all` | Neutral | No opinion about anyone not on the list. | No. It's almost the same as having no SPF policy. |
+| `+all` | Pass | Anyone at all may send for the domain. | Never. It lets anyone send as you and pass SPF. |
+
+With [DMARC](#dmarc) in place, the gap between `~all` and `-all` mostly closes: DMARC counts both a soft fail and a hard fail as "SPF didn't pass", and the DMARC policy (`p=none`, `quarantine` or `reject`) decides what happens. The real difference: some receivers act on a hard fail straight away and reject the email before DMARC gets to check DKIM. Forwarded email is where that hurts. Forwarding breaks SPF (the forwarding server isn't on your list), but DKIM usually survives and would have passed DMARC on its own.
+
+> **Our take:** end every sending domain's SPF record with `~all`. Let DMARC do the enforcing.
+
 > **Common mistake:** adding a second SPF record for a new tool instead of adding an `include:` to the first one. Two SPF records on the same host count as an error and both fail. Keep one record, and stay under 10 DNS lookups across all includes.
 
 ### DKIM
@@ -331,4 +344,4 @@ Where your emails actually land: the inbox, the promotions tab or the spam folde
 
 ---
 
-Google Workspace and Microsoft 365 record values checked against the official docs on 16 Dec 2026: Google's [MX](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim) and [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc) pages, and Microsoft's [DNS records](https://learn.microsoft.com/en-us/microsoft-365/enterprise/external-domain-name-system-records), [SPF](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure), [DKIM](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure) and [DMARC](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure) pages.
+Google Workspace and Microsoft 365 record values checked against the official docs on 16 Dec 2026: Google's [MX](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim) and [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc) pages, and Microsoft's [DNS records](https://learn.microsoft.com/en-us/microsoft-365/enterprise/external-domain-name-system-records), [SPF](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure), [DKIM](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure) and [DMARC](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure) pages. SPF endings checked against the SPF and DMARC specs on 16 Dec 2026: [RFC 7208](https://www.rfc-editor.org/rfc/rfc7208) (sections 2.6 and 4.6.2) and [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489) (sections 4.2 and 10.1).

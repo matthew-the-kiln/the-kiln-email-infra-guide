@@ -12,9 +12,8 @@ export const HOME = [
   {
     id: "set-up",
     title: "Set it up, step by step",
-    note: "Follow these in order. Step 2 depends on where the domain was bought.",
     numbered: true,
-    items: [["choosing-domains"], ["buying-domains", "adding-domains"], ["google-workspace"], ["redirects"], ["connecting-mailboxes"]],
+    items: [["choosing-domains"], ["buying-domains", "adding-domains"], ["google-workspace"], ["redirects"], ["connecting-mailboxes"], ["forwarding-replies"]],
   },
   {
     id: "reference",
@@ -43,6 +42,9 @@ md.use({
     },
   },
 });
+
+/** Markdown to block tokens (the search index reads headings and text from these). */
+export const lexDoc = (source) => md.lexer(source);
 
 export async function fetchDoc(slug) {
   const res = await fetch(new URL(`${slug}.md`, DOCS_URL));
@@ -76,9 +78,31 @@ function rewriteLinks(root) {
 function styleCallouts(root) {
   for (const quote of root.querySelectorAll("blockquote")) {
     const label = quote.querySelector("p > strong:first-child")?.textContent ?? "";
-    quote.classList.add(/^(tip|our take|note|video)\b/i.test(label) ? "callout-tip" : "callout-warn");
+    // "> **Video:** ..." gets its own boxed style with a play tile, and its links a small play icon.
+    if (/^video\b/i.test(label)) {
+      quote.classList.add("callout-video");
+      const badge = document.createElement("span");
+      badge.className = "video-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.innerHTML = PLAY_ICON;
+      const text = document.createElement("div");
+      text.className = "callout-video-text";
+      text.append(...quote.childNodes);
+      quote.append(badge, text);
+      for (const a of text.querySelectorAll("a")) {
+        const icon = document.createElement("span");
+        icon.className = "video-link-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = PLAY_ICON;
+        a.prepend(icon);
+      }
+    } else {
+      quote.classList.add(/^(tip|our take|note)\b/i.test(label) ? "callout-tip" : "callout-warn");
+    }
   }
 }
+
+const PLAY_ICON = '<svg viewBox="0 0 20 20" width="1em" height="1em"><path d="M6.5 4.2 L15.5 10 L6.5 15.8 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
 /** Heading ids the way GitHub makes them, so #spf means the same thing in both places. */
 export function createSlugger() {
@@ -233,6 +257,19 @@ export function plainText(inlineMarkdown) {
 const ANALOGY = /^\*\*think of it as:?\*\*\s*/i;
 const isAnalogy = (t) => t.type === "paragraph" && ANALOGY.test(t.text);
 
+// Reading time at 200 words a minute (slower than prose, since these are steps
+// to follow). Code blocks, diagrams, link targets and Markdown symbols don't count.
+const WORDS_PER_MINUTE = 200;
+export function readMinutes(source) {
+  const text = source
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[#>*_`|\-\[\]]+/g, " ");
+  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
 /** First heading and first paragraph, for the home page list. */
 export function docSummary(source) {
   const tokens = md.lexer(source);
@@ -242,7 +279,7 @@ export function docSummary(source) {
   const unverified = tokens.some((t) => t.type === "blockquote" && /^\*\*unverified:?\*\*/i.test(t.text.trim()));
   // A "> **Video:** ..." callout (anywhere, even inside a list) means the guide has a walkthrough.
   const hasVideo = /^>\s*\*\*video:?\*\*/im.test(source);
-  return { title: h1 ? plainText(h1.text) : "", intro: intro ? plainText(intro.text) : "", unverified, hasVideo };
+  return { title: h1 ? plainText(h1.text) : "", intro: intro ? plainText(intro.text) : "", unverified, hasVideo, minutes: readMinutes(source) };
 }
 
 /**

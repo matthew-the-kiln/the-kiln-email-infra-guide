@@ -1,5 +1,6 @@
-// Home page: the guides as numbered steps (with either/or options), then the
+// Home page: the guides as cards or numbered steps (with either/or options), then the
 // reference pages. Titles and summaries come from each doc's Markdown.
+import "./search.js";
 import { HOME, docSummary, fetchDoc, pageUrl } from "./docs.js";
 
 const root = document.getElementById("doc-list");
@@ -23,6 +24,8 @@ function card(doc) {
     tags.append(t);
   }
   if (doc.hasVideo) tags.append(el("span", "status status-pass", "Video"));
+  // Reading time for the guides (the glossary and videos pages aren't read start to finish).
+  if (!VERB[doc.slug]) tags.append(el("span", "read-time", `${doc.minutes} min read`));
   if (tags.children.length) article.append(tags);
   // The cards already sit under "step by step", so drop that opener from summaries.
   const intro = doc.intro.replace(/^step by step:\s*/i, "");
@@ -53,6 +56,15 @@ try {
     sec.append(head);
 
     if (section.numbered) {
+      // Two views of the same guides: a numbered timeline and a flat card grid.
+      const VIEW_KEY = "kiln-home-view";
+      const views = [["cards", "Cards"], ["steps", "Step by step"]];
+      let saved = null;
+      try { saved = localStorage.getItem(VIEW_KEY); } catch {}
+      const toggle = el("div", "view-toggle");
+      toggle.setAttribute("role", "group");
+      toggle.setAttribute("aria-label", "How to show the guides");
+
       const list = el("ol", "steps");
       section.items.forEach((options, i) => {
         const row = el("li", "step-row");
@@ -70,7 +82,29 @@ try {
         row.append(num, opts);
         list.append(row);
       });
-      sec.append(list);
+
+      const grid = el("div", "doc-grid");
+      for (const slug of section.items.flat()) grid.append(card(docs.get(slug)));
+
+      const panels = { steps: list, cards: grid };
+      const buttons = {};
+      const setView = (view, persist) => {
+        for (const [key] of views) {
+          panels[key].hidden = key !== view;
+          buttons[key].setAttribute("aria-pressed", String(key === view));
+        }
+        if (persist) try { localStorage.setItem(VIEW_KEY, view); } catch {}
+      };
+      for (const [key, label] of views) {
+        const b = el("button", "view-btn", label);
+        b.type = "button";
+        b.addEventListener("click", () => setView(key, true));
+        buttons[key] = b;
+        toggle.append(b);
+      }
+      head.append(toggle);
+      sec.append(list, grid);
+      setView(views.some(([k]) => k === saved) ? saved : "cards", false);
     } else {
       const grid = el("div", "doc-grid");
       for (const slug of section.items.flat()) grid.append(card(docs.get(slug)));

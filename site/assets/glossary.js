@@ -1,4 +1,5 @@
 // /glossary page: reads docs/glossary.md and builds the accordion from it.
+import "./search.js";
 import { createAccordion } from "./accordion.js";
 import { docUrl, fetchDoc, parseGlossary, renderBlocks, renderInline } from "./docs.js";
 import { SIMULATOR_SUMMARY, createEmailCheckSimulator } from "./email-check-simulator.js";

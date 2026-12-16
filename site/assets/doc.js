@@ -1,7 +1,9 @@
 // doc/?d=<name> page: shows any step-by-step guide from docs/<name>.md.
-import { DOCS, addHeadingIds, docUrl, fetchDoc, parseDoc, plainText, renderBlocks, renderInline } from "./docs.js";
+import "./search.js";
+import { DOCS, addHeadingIds, docUrl, fetchDoc, parseDoc, plainText, readMinutes, renderBlocks, renderInline } from "./docs.js";
 import { mountDiagrams } from "./mermaid.js";
 import { buildTabs } from "./tabs.js";
+import { ARROW_LEFT, ARROW_RIGHT } from "./accordion.js";
 
 const MARK =
   '<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 92 10, 132 6 S 186 4, 197 7" fill="none" stroke="var(--kiln-accent)" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -93,13 +95,126 @@ function buildPager(nav) {
   return pager;
 }
 
+// ---- Deep-link marker ----
+// A link to #section (from search, another guide, a video callout or the table
+// of contents) marks the whole section it lands on: a soft blue wash from the
+// heading down to the next heading of the same level (videos included), then
+// the glossary's hand-drawn "Here it is" arrow pointing at the heading. Both fade.
+const MARK_MS = 4600;
+// How far the wash reaches past the text column on each side (matches .jump-wash in kiln.css).
+const WASH_BLEED = matchMedia("(max-width: 720px)").matches ? 10 : 18;
+let markFrame = 0;
+
+// The heading and everything under it, up to the next heading of the same or a higher level.
+function sectionOf(target) {
+  const level = /^H([2-6])$/.exec(target.tagName)?.[1];
+  if (!level) return [target];
+  const nodes = [target];
+  for (let n = target.nextElementSibling; n; n = n.nextElementSibling) {
+    const m = /^H([1-6])$/.exec(n.tagName);
+    if ((m && m[1] <= level) || n.matches(".pager, .jump-mark")) break;
+    nodes.push(n);
+  }
+  return nodes;
+}
+
+// The heading's text, line by line (the step number circle left out), so the
+// arrow can point at the end of its last line.
+function lineRects(heading) {
+  const range = document.createRange();
+  range.selectNodeContents(heading.querySelector(".step-title") ?? heading);
+  const lines = [];
+  for (const r of range.getClientRects()) {
+    if (!r.width) continue;
+    const line = lines.find((l) => Math.abs(l.top - r.top) < r.height / 2);
+    if (line) {
+      line.left = Math.min(line.left, r.left);
+      line.right = Math.max(line.right, r.right);
+    } else lines.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height });
+  }
+  return lines;
+}
+
+// Hand-drawn arrow curving down and left, for the spot above a heading.
+const ARROW_DOWN_LEFT =
+  '<svg viewBox="0 0 44 34" width="44" height="34"><path d="M40 3 C 39 17, 29 26, 10 28" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M17 21 L 8 28.2 L 16.5 33" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function markHeading(target) {
+  content.querySelectorAll(".jump-mark").forEach((n) => n.remove());
+  cancelAnimationFrame(markFrame);
+  const isHeading = /^H[2-6]$/.test(target.tagName);
+  const nodes = sectionOf(target);
+
+  const wash = document.createElement("div");
+  wash.className = "jump-mark jump-wash";
+  wash.setAttribute("aria-hidden", "true");
+  const pointer = document.createElement("span");
+  pointer.setAttribute("aria-hidden", "true");
+  const label = Object.assign(document.createElement("span"), { className: "jump-pointer-label", textContent: "Here it is" });
+  content.append(wash, pointer);
+
+  // The arrow always sits outside the wash: in the page margin right of it,
+  // pointing back at the heading, when the window has room; otherwise in the
+  // gap above the wash, curving down into it at the heading's end. Chosen every
+  // frame, since fonts arriving late change the heading's width.
+  let mode = "";
+  const setMode = (next) => {
+    if (next === mode) return;
+    mode = next;
+    pointer.className = `jump-mark jump-pointer is-${mode}`;
+    pointer.innerHTML = mode === "right" ? ARROW_LEFT : ARROW_DOWN_LEFT;
+    if (mode === "right") pointer.append(label);
+    else pointer.prepend(label);
+  };
+
+  // Re-measure every frame while it shows: diagrams, videos and fonts can still
+  // be loading and move or resize the section.
+  const start = performance.now();
+  const place = () => {
+    const base = content.getBoundingClientRect();
+    // Skip nodes that aren't drawn (like <noscript>), which measure as 0×0.
+    const rects = nodes.filter((n) => n.getClientRects().length).map((n) => n.getBoundingClientRect());
+    if (rects.length) {
+      const top = Math.min(...rects.map((r) => r.top));
+      const bottom = Math.max(...rects.map((r) => r.bottom));
+      wash.style.top = `${top - base.top - 18}px`;
+      wash.style.height = `${bottom - top + 36}px`;
+    }
+    const washTop = parseFloat(wash.style.top) || 0;
+    const lines = isHeading ? lineRects(target) : [];
+    const first = lines[0] ?? target.getBoundingClientRect();
+    const washRight = base.right + WASH_BLEED;
+    setMode(document.documentElement.clientWidth - washRight >= 180 ? "right" : "above");
+    if (mode === "right") {
+      pointer.style.left = `${washRight - base.left + 12}px`;
+      pointer.style.right = "auto";
+      pointer.style.top = `${first.top - base.top + first.height / 2}px`;
+    } else {
+      pointer.style.left = "auto";
+      pointer.style.right = `${Math.max(0, base.right - first.right) - 8}px`;
+      pointer.style.top = `${washTop - 12}px`;
+    }
+    if (performance.now() - start < MARK_MS) markFrame = requestAnimationFrame(place);
+    else {
+      wash.remove();
+      pointer.remove();
+    }
+  };
+  place();
+}
+
 try {
   if (!DOCS.includes(slug) || slug === "glossary") throw new Error(`There's no guide called "${slug}"`);
-  const doc = parseDoc(await fetchDoc(slug));
+  const source = await fetchDoc(slug);
+  const doc = parseDoc(source);
 
   renderTitle(document.getElementById("title"), doc.title);
   document.title = `${plainText(doc.title)} · Email infrastructure guide · The Kiln`;
   if (doc.intro) document.getElementById("intro").append(renderInline(doc.intro));
+  if (slug !== "videos") {
+    const meta = Object.assign(document.createElement("p"), { className: "read-time read-time-page", textContent: `${readMinutes(source)} min read` });
+    document.getElementById("intro").after(meta);
+  }
 
   const body = renderBlocks(doc.body);
   addHeadingIds(body, doc.title);
@@ -120,9 +235,16 @@ try {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
     const target = tabs.selectFromHash(id) ?? document.getElementById(id);
-    target?.scrollIntoView({ block: "start" });
+    if (!target) return;
+    target.scrollIntoView({ block: "start" });
+    markHeading(target);
   };
   scrollToHash();
+  // Web fonts can arrive after the first scroll and shift the page; land again.
+  document.fonts?.ready.then(() => {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && Math.abs(t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop || 0)) > 4) t.scrollIntoView({ block: "start" });
+  });
   window.addEventListener("hashchange", scrollToHash);
 } catch (err) {
   status.textContent = `${err.message}. `;

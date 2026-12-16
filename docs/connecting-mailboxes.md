@@ -2,8 +2,6 @@
 
 Step by step: connect each Google Workspace mailbox to Instantly, Apollo or Smartlead with Google sign-in (OAuth), so the tool can send and read replies.
 
-> **Unverified:** these steps come from each tool's help center and Google's docs, and haven't been run end to end by the team yet. The Apollo steps rest on excerpts of Apollo's help pages, so check those first.
-
 ## How OAuth works here
 
 With OAuth, you sign in to the mailbox with Google and approve the tool's access. The tool never sees the mailbox's password, and access can be taken back from Google at any time.
@@ -139,7 +137,7 @@ If Google shows **This app is blocked**, wait a few minutes for step 1 to apply 
 
 **Previous:** [Redirecting sending domains in bulk](redirects.md)
 
-**Next:** Warming up mailboxes (coming soon)
+**Next:** [Forwarding replies from sending mailboxes to reps](forwarding-replies.md)
 
 ---
 

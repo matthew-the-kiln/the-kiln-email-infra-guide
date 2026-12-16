@@ -6,15 +6,22 @@ Step by step: add each sending domain to your Google Workspace account, create i
 
 ## How it's set up
 
-Everything lives in **one Google Workspace account**, the one on your main domain. Each sending domain joins it as a **secondary domain** with its own 2 mailboxes.
+First decide which Google Workspace account the sending domains live in. Both work, and it's a choice to make per company:
+
+- **The main account**, the one on your main domain (acme-outreach.com). Sending mailboxes sit in the same admin console and on the same bill as the team's everyday email.
+- **A separate account just for outbound.** It's signed up on one of the sending domains, and the other sending domains join it. Cold email stays apart from the company's day-to-day Workspace.
+
+Either way, every sending domain gets its own 2 mailboxes, and each one is added to the account as a **secondary domain** (apart from the one a separate outbound account was signed up on, see the tip below).
 
 ```mermaid
 flowchart LR
-    W["Google Workspace account on acme-outreach.com"] --> A["getacmeoutreach.com"]
+    W["Google Workspace account: the main one, or one just for outbound"] --> A["getacmeoutreach.com"]
     W --> B["tryacmeoutreach.com and the other sending domains, 2 mailboxes each"]
     A --> A1["sam@getacmeoutreach.com"]
     A --> A2["alex@getacmeoutreach.com"]
 ```
+
+> **Tip:** in a separate outbound account, the sending domain you signed up with is already the account's primary domain and was verified at sign-up. For that one domain, skip steps 1 and 2 and start at step 3. Signing up for the account itself isn't covered here.
 
 Google offers two ways to add a domain, and only one fits outbound:
 
@@ -23,7 +30,7 @@ Google offers two ways to add a domain, and only one fits outbound:
 
 ## Before you start
 
-- **Super admin access** to the Google Workspace account.
+- **Super admin access** to the Google Workspace account you chose (main or outbound).
 - **The sending domain active on Cloudflare.** See [Buying domains on Cloudflare](buying-domains.md) or [Adding an existing domain to Cloudflare](adding-domains.md).
 - **Names for the 2 mailboxes** on each domain. Why 2: see [How many to buy](choosing-domains.md#how-many-to-buy).
 - **Budget for the licenses.** Every user on a secondary domain is a paid Workspace license. On the Flexible plan, adding users raises the monthly bill automatically.
@@ -111,6 +118,8 @@ New users can take up to 24 hours before every Google service works for them.
 | Name | `@` |
 | Content | `v=spf1 include:_spf.google.com ~all` |
 | TTL | Auto |
+
+It ends in `~all` (soft fail), not `-all` (hard fail). For what each ending does and why we use `~all`, see [SPF](glossary.md#spf) in the glossary.
 
 > **Watch out:** a domain gets exactly one SPF record. The Google verification record from step 2 is also a TXT on `@`, and that's fine: only records starting with `v=spf1` count. If a `v=spf1` record already exists, edit it to add `include:_spf.google.com` instead of adding a second one.
 
