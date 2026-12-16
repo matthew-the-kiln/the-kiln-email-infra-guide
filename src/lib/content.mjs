@@ -34,7 +34,7 @@ export const HOME = [
     id: "set-up",
     title: "Set it up, step by step",
     numbered: true,
-    items: [["choosing-domains"], ["buying-domains", "adding-domains"], ["google-workspace"], ["redirects"], ["connecting-mailboxes"], ["forwarding-replies"]],
+    items: [["choosing-domains"], ["buying-domains", "adding-domains"], ["google-workspace"], ["redirects"], ["connecting-mailboxes"], ["forwarding-replies"], ["warming-up"]],
   },
   {
     id: "reference",

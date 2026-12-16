@@ -15,6 +15,7 @@ Read them in this order:
 5. [Redirecting sending domains in bulk](docs/redirects.md): sending visitors of every sending domain to the main website with Cloudflare Bulk Redirects
 6. [Connecting mailboxes to your sending tool](docs/connecting-mailboxes.md): connecting each mailbox to Instantly, Apollo or Smartlead with Google sign-in (OAuth)
 7. [Forwarding replies from sending mailboxes to reps](docs/forwarding-replies.md): copying real replies from each sending mailbox to the rep's own address, without the warmup emails
+8. [Warming up mailboxes](docs/warming-up.md): turning on warmup for every new mailbox with the same settings in each sending tool, and when it's ready for campaigns
 
 To watch instead, [Video walkthroughs](docs/videos.md) has a recorded walkthrough for most of the setup, and each guide links to its part.
 

@@ -49,9 +49,9 @@ It's one tag for your whole Instantly workspace, so every rule uses the same tag
 
 ### Apollo
 
-Apollo labels its warmup emails **Apollo mailwarming** in the sending mailbox on its own. That keeps the sending mailbox tidy, but it doesn't stop forwarding: the rule acts the moment an email arrives, before Apollo gets to label it.
+Apollo's warmup emails carry **`wbx`** in the subject, so that's the tag to filter on. Apollo also labels them **Apollo mailwarming** in the sending mailbox on its own, but the label doesn't stop forwarding: the rule acts the moment an email arrives, before Apollo gets to label it.
 
-So the rule still needs a marker from inside the email. Open an email under the **Apollo mailwarming** label, select **More**, **Show original**, and look for a code Apollo puts in every warmup email, in the subject, the body or a header. Use that as the warmup tag.
+`wbx` is short, so a real reply that happens to contain it won't be forwarded (see the warning below).
 
 If the mailboxes warm up in another tool, like Instantly, use that tool's tag instead.
 
@@ -120,8 +120,8 @@ The test email has to come from outside: the rule only covers **inbound** messag
 
 **Previous:** [Connecting mailboxes to your sending tool](connecting-mailboxes.md)
 
-**Next:** Warming up mailboxes (coming soon)
+**Next:** [Warming up mailboxes](warming-up.md)
 
 ---
 
-Steps checked on 16 Dec 2026 against Google's Workspace Admin Help ([Advanced content filtering rules](https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-rules-for-advanced-email-content-filtering), [Gmail routing settings](https://knowledge.workspace.google.com/admin/gmail/advanced/add-gmail-routing-settings), [Dual delivery](https://support.google.com/a/answer/9228551)), Instantly's [Warmup filters](https://help.instantly.ai/en/articles/5998398-warmup-filters-google-and-microsoft) and [Warmup settings explained](https://help.instantly.ai/en/articles/7988514-warmup-settings-explained), and Smartlead's [Filter Smartlead warmup emails in your inbox](https://helpcenter.smartlead.ai/en/articles/70-how-to-filter-smartlead-warmup-emails-in-your-inbox). Apollo's warmup tag couldn't be confirmed.
+Steps checked on 16 Dec 2026 against Google's Workspace Admin Help ([Advanced content filtering rules](https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-rules-for-advanced-email-content-filtering), [Gmail routing settings](https://knowledge.workspace.google.com/admin/gmail/advanced/add-gmail-routing-settings), [Dual delivery](https://support.google.com/a/answer/9228551)), Instantly's [Warmup filters](https://help.instantly.ai/en/articles/5998398-warmup-filters-google-and-microsoft) and [Warmup settings explained](https://help.instantly.ai/en/articles/7988514-warmup-settings-explained), and Smartlead's [Filter Smartlead warmup emails in your inbox](https://helpcenter.smartlead.ai/en/articles/70-how-to-filter-smartlead-warmup-emails-in-your-inbox). Apollo's warmup tag checked on 17 Dec 2026 against Apollo's [Use Email Warmup to improve deliverability](https://knowledge.apollo.io/hc/en-us/articles/26772718460045-Use-Email-Warmup-to-Improve-Deliverability).

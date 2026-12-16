@@ -304,7 +304,7 @@ It decides whether you land in the inbox or spam. Bounces, spam complaints and s
 
 Raising a new mailbox or domain's sending volume slowly so providers learn to trust it.
 
-A common ramp starts at 10 to 20 emails a day and grows over 2 to 4 weeks. Sending 500 cold emails on day one from a new domain is a fast way to the spam folder.
+A common ramp starts at 10 to 20 emails a day and grows over 2 to 4 weeks. Sending 500 cold emails on day one from a new domain is a fast way to the spam folder. Our settings for each sending tool are in [Warming up mailboxes](warming-up.md).
 
 ### Hard bounce
 
