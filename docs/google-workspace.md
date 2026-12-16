@@ -144,7 +144,7 @@ It ends in `~all` (soft fail), not `-all` (hard fail). For what each ending does
 
 Signing can take up to 48 hours to start working. Each domain needs its own key: repeat this step for every sending domain, switching **Selected domain** each time.
 
-> **Watch out:** select **Start authentication** only after the record is saved in Cloudflare. Until you select it, Gmail doesn't sign anything, even with the record in place.
+> **Watch out:** select **Start authentication** only after the record is saved in Cloudflare. Until you select it, Gmail signs with Google's fallback DKIM, not your domain's key, even with the record in place. [Step 9](#step-9-send-a-test-email) shows how to tell the two apart.
 
 ## Step 7: Add the DMARC record
 
@@ -199,6 +199,8 @@ The lookups show the records exist. A real email shows whether Gmail trusts them
 | DKIM | `'PASS'` with domain `getacmeoutreach.com` |
 | DMARC | `'PASS'` |
 
+> **Watch out:** DKIM can say **PASS** and still be wrong. If its domain ends in `gappssmtp.com`, like `getacmeoutreach-com.20230601.gappssmtp.com`, that's **Google's fallback DKIM**: the key Google signs with when the domain's own DKIM isn't on yet. It isn't your domain, so it doesn't count toward DMARC, and DMARC passes on SPF alone. Finish [step 6](#step-6-turn-on-dkim) until DKIM names your domain.
+
 4. To be sure, find the `Authentication-Results` line in the header below. It should read like this:
 
 ```text
@@ -212,7 +214,8 @@ If something doesn't pass:
 | You see | What it means | Fix |
 | --- | --- | --- |
 | SPF `FAIL` or `SOFTFAIL` | The SPF record is missing or doesn't include Google | [Step 5](#step-5-add-the-spf-record) |
-| DKIM missing, or passing for a domain that isn't yours | Google isn't signing with your domain's key yet | [Step 6](#step-6-turn-on-dkim): check the status says it's authenticating, then wait and test again |
+| DKIM `'PASS'` with a domain ending in `gappssmtp.com` | Google's fallback DKIM: your domain's own key isn't signing yet | [Step 6](#step-6-turn-on-dkim): check the status says it's authenticating, then wait and test again |
+| No DKIM result at all | Nothing signed the email | [Step 6](#step-6-turn-on-dkim) |
 | DMARC `FAIL` | Neither SPF nor DKIM passed for the domain in the From line | Fix SPF or DKIM first |
 | No DMARC result | No DMARC record found | [Step 7](#step-7-add-the-dmarc-record) |
 
@@ -231,7 +234,7 @@ For each sending domain:
 - [ ] DKIM record added and **Start authentication** selected
 - [ ] DMARC record added, starting at `p=none`
 - [ ] All four lookups match
-- [ ] A test email to an outside Gmail shows **PASS** for SPF, DKIM and DMARC, with DKIM for your domain
+- [ ] A test email to an outside Gmail shows **PASS** for SPF, DKIM and DMARC, with DKIM for your domain (not `gappssmtp.com`)
 
 **Previous:** [Adding an existing domain to Cloudflare](adding-domains.md)
 
@@ -239,4 +242,4 @@ For each sending domain:
 
 ---
 
-Steps checked on 16 Dec 2026 against Google's Workspace Admin Help ([Add a secondary domain](https://knowledge.workspace.google.com/admin/domains/add-a-user-alias-domain-or-secondary-domain), [Verify with a TXT record](https://knowledge.workspace.google.com/admin/domains/verify-your-domain-with-a-txt-record), [MX records](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [Add a user](https://knowledge.workspace.google.com/admin/users/add-an-account-for-a-new-user), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim), [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc)) and Cloudflare's [Create DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/). The test email in step 9 checked on 17 Dec 2026 against Google's [Set up DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim) and Gmail's [Trace an email with its full headers](https://support.google.com/mail/answer/29436).
+Steps checked on 16 Dec 2026 against Google's Workspace Admin Help ([Add a secondary domain](https://knowledge.workspace.google.com/admin/domains/add-a-user-alias-domain-or-secondary-domain), [Verify with a TXT record](https://knowledge.workspace.google.com/admin/domains/verify-your-domain-with-a-txt-record), [MX records](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [Add a user](https://knowledge.workspace.google.com/admin/users/add-an-account-for-a-new-user), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim), [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc)) and Cloudflare's [Create DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/). The test email in step 9 checked on 17 Dec 2026 against Google's [Set up DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim) Gmail's [Trace an email with its full headers](https://support.google.com/mail/answer/29436) and Google's [Enhance security for outgoing email (DKIM)](https://support.google.com/a/answer/180504), on the fallback key.
