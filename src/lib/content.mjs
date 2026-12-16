@@ -539,7 +539,8 @@ export function searchIndex() {
         if (token.depth === 1) continue;
         current = { slug, docTitle: title, heading: name, href: pageUrl(slug, `#${id}`), text: "" };
         entries.push(current);
-      } else if (current && token.type !== "space" && token.type !== "hr") {
+      } else if (current && !["space", "hr", "html"].includes(token.type)) {
+        // "html" tokens are the hidden <!-- tabs --> markers: not text anyone reads.
         if (current.text.length < 4000) current.text += ` ${tokenText(token)}`;
       }
     }
