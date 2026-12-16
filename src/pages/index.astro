@@ -90,15 +90,15 @@ type Card = ReturnType<typeof card>;
             {section.note && <p class="home-section-note">{section.note}</p>}
             {section.numbered && (
               <div class="view-toggle" role="group" aria-label="How to show the guides" hidden>
-                <button type="button" class="view-btn" data-view="cards" aria-pressed="true">Cards</button>
-                <button type="button" class="view-btn" data-view="steps" aria-pressed="false">Step by step</button>
+                <button type="button" class="view-btn" data-view="steps" aria-pressed="true">Step by step</button>
+                <button type="button" class="view-btn" data-view="cards" aria-pressed="false">Cards</button>
               </div>
             )}
           </div>
           {section.numbered ? (
             <>
-              <div class="doc-grid" data-panel="cards">{section.steps.flat().map(renderCard)}</div>
-              <ol class="steps" data-panel="steps" hidden>
+              <div class="doc-grid" data-panel="cards" hidden>{section.steps.flat().map(renderCard)}</div>
+              <ol class="steps" data-panel="steps">
                 {section.steps.map((options, i) => (
                   <li class="step-row">
                     <span class="step-badge" aria-hidden="true">{i + 1}</span>
@@ -124,9 +124,10 @@ type Card = ReturnType<typeof card>;
 </Base>
 
 <script>
-  // Cards / Step by step switch. Cards is the default (and what shows without
-  // JavaScript); the choice is remembered per browser.
-  const VIEW_KEY = "kiln-home-view";
+  // Step by step / Cards switch. Step by step is the default (and what shows
+  // without JavaScript); the choice is remembered per browser. The key changed
+  // when the default did, so choices saved under the old default don't stick.
+  const VIEW_KEY = "kiln-home-view-v2";
   const toggle = document.querySelector<HTMLElement>(".view-toggle");
   if (toggle) {
     const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
@@ -139,7 +140,7 @@ type Card = ReturnType<typeof card>;
     buttons.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view!, true)));
     let saved: string | null = null;
     try { saved = localStorage.getItem(VIEW_KEY); } catch {}
-    setView(saved === "steps" ? "steps" : "cards", false);
+    setView(saved === "cards" ? "cards" : "steps", false);
     toggle.hidden = false;
   }
 </script>
