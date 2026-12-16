@@ -126,7 +126,7 @@ If Google shows **This app is blocked**, wait a few minutes for step 1 to apply 
 
 <!-- /tabs -->
 
-> **Watch out:** connected doesn't mean ready to send. New mailboxes need a few weeks of [warm-up](glossary.md#warm-up) before they send campaigns.
+> **Watch out:** connected doesn't mean ready to send. New mailboxes need a few weeks of [warm-up](essentials.md#warm-up) before they send campaigns.
 
 ## Checklist
 

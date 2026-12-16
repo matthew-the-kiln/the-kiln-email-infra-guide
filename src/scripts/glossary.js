@@ -30,7 +30,7 @@ for (const article of root.querySelectorAll("article.row")) {
 }
 const total = rows.size;
 
-// The "Try it" simulator is built in the page, not from glossary.md.
+// The "Try it" simulator is built in the page, not from essentials.md.
 root.querySelector(".sim-mount")?.replaceWith(createEmailCheckSimulator());
 
 function setOpen(id, isOpen, { updateHash = false } = {}) {

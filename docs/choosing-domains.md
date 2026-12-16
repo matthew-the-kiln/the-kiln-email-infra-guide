@@ -8,7 +8,7 @@ Examples use a made-up company, Acme Outreach, whose website and everyday email 
 
 **Cold email can hurt a domain's reputation, so it never goes out from the company's main domain.**
 
-Every cold email puts the sending domain's [reputation](glossary.md#sender-reputation) on the line. If spam complaints or bounces climb, mail from that domain starts landing in spam. On the main domain, that would mean customer replies, invoices and the team's everyday email landing in spam too.
+Every cold email puts the sending domain's [reputation](essentials.md#sender-reputation) on the line. If spam complaints or bounces climb, mail from that domain starts landing in spam. On the main domain, that would mean customer replies, invoices and the team's everyday email landing in spam too.
 
 So cold email goes out from a few separate domains that look like the brand. Anyone who visits one gets forwarded to the main website.
 
@@ -82,7 +82,7 @@ Keep it to **2 mailboxes per domain**. Every mailbox on a domain shares that dom
 
 For example, at 30 emails per mailbox a day, each domain carries 60 emails a day. Sending 450 a day then needs 8 domains (450 / 60 = 7.5, rounded up). The 30 is an example: the warm-up guide will set the real daily limit per mailbox.
 
-Buy one or two spares on top. New domains need a few weeks of [warm-up](glossary.md#warm-up) before they send at full volume, so a spare that's already warm can step in when another domain gets burned.
+Buy one or two spares on top. New domains need a few weeks of [warm-up](essentials.md#warm-up) before they send at full volume, so a spare that's already warm can step in when another domain gets burned.
 
 ## Checklist before you buy
 

@@ -1,4 +1,4 @@
-# Glossary
+# Essentials
 
 The words you'll meet setting up email infrastructure, in plain English, with a picture of what happens behind the scenes.
 

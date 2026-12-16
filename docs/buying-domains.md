@@ -6,7 +6,7 @@ If you haven't picked names yet, start with [Choosing sending domains](choosing-
 
 ## Why Cloudflare
 
-- **One place for everything.** Domains registered with Cloudflare always use Cloudflare's [nameservers](glossary.md#dns), so the company you buy from and the company that answers DNS questions are the same account. That rules out the classic mistake of editing records in the wrong place.
+- **One place for everything.** Domains registered with Cloudflare always use Cloudflare's [nameservers](essentials.md#dns), so the company you buy from and the company that answers DNS questions are the same account. That rules out the classic mistake of editing records in the wrong place.
 - **No markup.** Cloudflare charges what the registry and ICANN charge, for the first year and for renewals. Renewals are at the registry's list price.
 - **Privacy included.** Your personal details are hidden from public WHOIS lookups for free.
 

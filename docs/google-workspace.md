@@ -59,7 +59,7 @@ Most of the time it's much faster. These are Google's upper limits.
 
 ## Step 2: Verify the domain
 
-Google needs proof that you own the domain: a [TXT record](glossary.md#txt-record) with a code it gives you.
+Google needs proof that you own the domain: a [TXT record](essentials.md#txt-record) with a code it gives you.
 
 1. In the Admin console, select **Verify domain**. Choose Cloudflare if it's in the list of domain hosts, otherwise **My domain uses a different host**.
 2. Copy the **TXT record** value. It starts with `google-site-verification=`.
@@ -79,7 +79,7 @@ It can take up to 72 hours for Google to see the record, though it's usually min
 
 ## Step 3: Add the MX record and activate Gmail
 
-The [MX record](glossary.md#mx-record) tells other mail servers to deliver this domain's email to Gmail.
+The [MX record](essentials.md#mx-record) tells other mail servers to deliver this domain's email to Gmail.
 
 1. In Cloudflare, on the domain's **DNS Records** page, delete any MX records already there. They're left over from parking or another email service.
 2. Select **Add record**:
@@ -110,7 +110,7 @@ New users can take up to 24 hours before every Google service works for them.
 
 ## Step 5: Add the SPF record
 
-[SPF](glossary.md#spf) lists the servers allowed to send for the domain. In Cloudflare, add:
+[SPF](essentials.md#spf) lists the servers allowed to send for the domain. In Cloudflare, add:
 
 | Field | Enter |
 | --- | --- |
@@ -119,13 +119,13 @@ New users can take up to 24 hours before every Google service works for them.
 | Content | `v=spf1 include:_spf.google.com ~all` |
 | TTL | Auto |
 
-It ends in `~all` (soft fail), not `-all` (hard fail). For what each ending does and why we use `~all`, see [SPF](glossary.md#spf) in the glossary.
+It ends in `~all` (soft fail), not `-all` (hard fail). For what each ending does and why we use `~all`, see [SPF](essentials.md#spf) in the essentials.
 
 > **Watch out:** a domain gets exactly one SPF record. The Google verification record from step 2 is also a TXT on `@`, and that's fine: only records starting with `v=spf1` count. If a `v=spf1` record already exists, edit it to add `include:_spf.google.com` instead of adding a second one.
 
 ## Step 6: Turn on DKIM
 
-[DKIM](glossary.md#dkim) signs every email so receivers can tell it really came from the domain. Google only hands out the key 24 to 72 hours after Gmail is activated for the domain, so this step usually happens on a later day.
+[DKIM](essentials.md#dkim) signs every email so receivers can tell it really came from the domain. Google only hands out the key 24 to 72 hours after Gmail is activated for the domain, so this step usually happens on a later day.
 
 1. In the Admin console, go to **Menu**, **Apps**, **Google Workspace**, **Gmail**, **Authenticate email**.
 2. Under **Selected domain**, choose the sending domain.
@@ -148,7 +148,7 @@ Signing can take up to 48 hours to start working. Each domain needs its own key:
 
 ## Step 7: Add the DMARC record
 
-[DMARC](glossary.md#dmarc) tells receivers what to do with email that fails SPF and DKIM. Google asks you to wait 48 hours after setting up SPF and DKIM before adding it.
+[DMARC](essentials.md#dmarc) tells receivers what to do with email that fails SPF and DKIM. Google asks you to wait 48 hours after setting up SPF and DKIM before adding it.
 
 In Cloudflare, add:
 
@@ -161,7 +161,7 @@ In Cloudflare, add:
 
 `p=none` means failing email is still delivered, and you get reports about it. That's the right start: move to `quarantine` and then `reject` once the reports look clean.
 
-`rua` is where the daily reports go. Google recommends a dedicated address, not someone's own inbox. A free [alias](glossary.md#alias) like `dmarc@` on one of the domain's mailboxes works. Sending reports to an address on another domain needs an extra record on that domain, so keep it on the same domain for now.
+`rua` is where the daily reports go. Google recommends a dedicated address, not someone's own inbox. A free [alias](essentials.md#alias) like `dmarc@` on one of the domain's mailboxes works. Sending reports to an address on another domain needs an extra record on that domain, so keep it on the same domain for now.
 
 ## Step 8: Check everything
 

@@ -62,7 +62,7 @@ const dialog = el("dialog", "search-dialog");
 dialog.setAttribute("aria-label", "Search the guides");
 const form = el("div", "search-box");
 const input = el("input", "search-input");
-Object.assign(input, { type: "search", placeholder: "Search the guides and glossary", autocomplete: "off", spellcheck: false });
+Object.assign(input, { type: "search", placeholder: "Search the guides", autocomplete: "off", spellcheck: false });
 input.setAttribute("role", "combobox");
 input.setAttribute("aria-expanded", "true");
 input.setAttribute("aria-controls", "search-results");
@@ -95,7 +95,7 @@ function render() {
     const top = el("span", "search-result-title");
     top.append(highlight(e.heading, words));
     const where = el("span", "search-result-doc", e.isDoc ? "Guide" : e.docTitle);
-    if (e.slug === "glossary" && e.isDoc) where.textContent = "Glossary";
+    if (e.slug === "essentials" && e.isDoc) where.textContent = "Essentials";
     a.append(where, top);
     const snip = snippet(e.text, words);
     if (snip) {

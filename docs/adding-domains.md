@@ -8,7 +8,7 @@ If you bought the domain on Cloudflare, it's already set up: skip this guide.
 
 ## What changes and what doesn't
 
-Adding a domain to Cloudflare moves its [DNS](glossary.md#dns): from now on, Cloudflare's nameservers answer for it and you edit its records in Cloudflare. The domain itself stays registered at GoDaddy, so renewals and billing stay there too.
+Adding a domain to Cloudflare moves its [DNS](essentials.md#dns): from now on, Cloudflare's nameservers answer for it and you edit its records in Cloudflare. The domain itself stays registered at GoDaddy, so renewals and billing stay there too.
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ Cloudflare then shows the records it found, and later the two nameservers it has
 Cloudflare's scan looks for common record names and types, so it can miss some. Before you change any nameservers:
 
 1. Compare the records Cloudflare found with your backup from step 1. Add anything missing.
-2. Pay most attention to email records: [MX](glossary.md#mx-record), [SPF](glossary.md#spf), [DKIM](glossary.md#dkim) and [DMARC](glossary.md#dmarc). If one goes missing, email breaks when the nameservers switch.
+2. Pay most attention to email records: [MX](essentials.md#mx-record), [SPF](essentials.md#spf), [DKIM](essentials.md#dkim) and [DMARC](essentials.md#dmarc). If one goes missing, email breaks when the nameservers switch.
 3. Set every record used for email or verification to **DNS only** (grey cloud). Cloudflare turns proxying on by default for A, AAAA and CNAME records, and email records shouldn't go through the proxy. MX and TXT records are always DNS only.
 
 > **Tip:** rather than adding missing records one by one, you can import the backup file. Once the domain is added, go to **DNS Records**, select **Import and Export**, and import the file. Untick **Proxy imported DNS records** so they come in as DNS only.

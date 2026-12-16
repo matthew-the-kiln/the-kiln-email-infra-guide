@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import { DOCS, guide } from "../lib/content.mjs";
 
 export function getStaticPaths() {
-  return DOCS.filter((slug) => slug !== "glossary").map((slug) => ({ params: { slug } }));
+  return DOCS.filter((slug) => slug !== "essentials").map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;

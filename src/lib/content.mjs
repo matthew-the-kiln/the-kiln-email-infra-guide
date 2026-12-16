@@ -1,7 +1,7 @@
 // Reads docs/*.md at build time and turns them into the HTML the pages lay out.
 // The Markdown files are the only source of text and diagrams: nothing here
 // adds to or rewrites the content, it only shapes it (steps, callouts, tabs,
-// video players, the glossary rows).
+// video players, the essentials rows).
 //
 // This is the same pipeline the old browser-side site ran (marked + DOM
 // tweaks), run once at build time against a server-side DOM (linkedom), so
@@ -31,6 +31,11 @@ export function source(slug) {
  */
 export const HOME = [
   {
+    id: "start-here",
+    title: "Start here",
+    items: [["essentials"]],
+  },
+  {
     id: "set-up",
     title: "Set it up, step by step",
     numbered: true,
@@ -38,18 +43,18 @@ export const HOME = [
   },
   {
     id: "reference",
-    title: "Look things up",
-    note: "Plain-English definitions, and recorded walkthroughs of the setup.",
-    items: [["glossary"], ["videos"]],
+    title: "Watch it done",
+    note: "Recorded walkthroughs of the setup.",
+    items: [["videos"]],
   },
 ];
 
 /** Every doc the site serves, in home page order. */
 export const DOCS = HOME.flatMap((s) => s.items.flat());
 
-/** The page that shows a doc: /glossary/ for the glossary, /<name>/ for the rest. */
+/** The page that shows a doc: /<name>/. */
 export function pageUrl(slug, hash = "") {
-  return (slug === "glossary" ? "/glossary/" : `/${slug}/`) + hash;
+  return `/${slug}/` + hash;
 }
 
 // ---- Markdown ----
@@ -76,7 +81,7 @@ function fragment(html) {
 }
 
 // Links between docs are written as relative .md links so they work on GitHub
-// ([SPF](glossary.md#spf)). On the site they point at the matching page.
+// ([SPF](essentials.md#spf)). On the site they point at the matching page.
 // Links to other sites open in a new tab, so the reader keeps their place.
 const MD_LINK = /^(?:\.\/)?([a-z0-9-]+)\.md(#[\w-]*)?$/i;
 
@@ -254,7 +259,7 @@ export function docSummary(slug) {
 // ---- Glossary ----
 
 /**
- * Splits glossary.md by its headings:
+ * Splits essentials.md by its headings:
  *   #   title (the paragraph under it is the intro)
  *   ##  group
  *   ### term: first paragraph = summary, "**Think of it as:**" paragraph = analogy, the rest = body
@@ -262,7 +267,7 @@ export function docSummary(slug) {
  */
 export function parseGlossary() {
   const slug = createSlugger();
-  const tokens = md.lexer(source("glossary"));
+  const tokens = md.lexer(source("essentials"));
   const doc = { title: "", intro: "", groups: [], footer: [] };
   let term = null;
   let inFooter = false;
@@ -286,7 +291,7 @@ export function parseGlossary() {
       }
       if (token.depth === 3) {
         const group = doc.groups.at(-1);
-        if (!group) throw new Error(`glossary.md: "${name}" sits outside any ## group`);
+        if (!group) throw new Error(`essentials.md: "${name}" sits outside any ## group`);
         term = { id, name, tokens: [] };
         group.terms.push(term);
       }
@@ -300,7 +305,7 @@ export function parseGlossary() {
   for (const group of doc.groups) {
     for (const t of group.terms) {
       const summary = t.tokens.find((x) => x.type === "paragraph" && !isAnalogy(x));
-      if (!summary) throw new Error(`glossary.md: "${t.name}" has no one-line summary`);
+      if (!summary) throw new Error(`essentials.md: "${t.name}" has no one-line summary`);
       const analogy = t.tokens.find(isAnalogy);
       t.summaryHtml = inlineHtml(summary.text, { unlink: true });
       t.summaryText = plainText(summary.text);

@@ -1,5 +1,5 @@
 ---
-// /glossary/: docs/glossary.md as grouped accordion rows. #spf opens that row.
+// /essentials/: docs/essentials.md as grouped accordion rows. #spf opens that row.
 import Base from "../layouts/Base.astro";
 import { parseGlossary } from "../lib/content.mjs";
 
@@ -9,7 +9,7 @@ const doc = parseGlossary();
 const groups = doc.groups.map((group, i) => ({
   ...group,
   rows: [
-    // Site-only extra, not part of glossary.md: filled in by the page script.
+    // Site-only extra, not part of essentials.md: filled in by the page script.
     ...(i === 0
       ? [{ id: "try-it", name: "Try it", searchText: `Try it ${SIMULATOR_SUMMARY}`, summaryHtml: SIMULATOR_SUMMARY, analogyHtml: null, badge: "Simulator", bodyHtml: '<div class="sim-mount"></div>' }]
       : []),
@@ -17,7 +17,7 @@ const groups = doc.groups.map((group, i) => ({
   ],
 }));
 ---
-<Base title="Glossary · Email infrastructure guide · The Kiln" description="The words you meet setting up email infrastructure, in plain English." footerHtml={doc.footerHtml}>
+<Base title="Essentials · Email infrastructure guide · The Kiln" description="The words you meet setting up email infrastructure, in plain English." footerHtml={doc.footerHtml}>
   <!-- Without JavaScript every term shows expanded. -->
   <noscript><style>.row-body[hidden] { display: block !important; } .row-marker { display: none; }</style></noscript>
 

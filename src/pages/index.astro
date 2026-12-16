@@ -2,9 +2,9 @@
 // Home page: the guides as cards or numbered steps (with either/or options),
 // then the reference pages. Titles and summaries come from each doc's Markdown.
 import Base from "../layouts/Base.astro";
-import { HOME, docSummary, pageUrl } from "../lib/content.mjs";
+import { HOME, docSummary, pageUrl, parseGlossary } from "../lib/content.mjs";
 
-const VERB: Record<string, [string, string]> = { glossary: ["Open", "Open the glossary"], videos: ["Watch", "Watch the videos"] };
+const VERB: Record<string, [string, string]> = { essentials: ["Start", "Start with the essentials"], videos: ["Watch", "Watch the videos"] };
 
 const card = (slug: string) => {
   const doc = docSummary(slug);
@@ -17,10 +17,16 @@ const card = (slug: string) => {
     href: pageUrl(slug),
     verb,
     label,
-    // Reading time for the guides (the glossary and videos pages aren't read start to finish).
+    // Reading time for the guides (the essentials and videos pages aren't read start to finish).
     showMinutes: !VERB[slug],
   };
 };
+
+// "Start here": Essentials as a featured card, previewing the terms that come with an analogy
+// (DNS, MX, TXT, SPF, DKIM, DMARC), each linking straight to its row.
+const essentials = parseGlossary();
+const allTerms = essentials.groups.flatMap((g) => g.terms);
+const coreTerms = allTerms.filter((t) => t.analogyHtml);
 
 const sections = HOME.map((s) => ({ ...s, steps: s.items.map((options) => options.map(card)) }));
 type Card = ReturnType<typeof card>;
@@ -49,6 +55,34 @@ type Card = ReturnType<typeof card>;
           <a class="btn-primary" href={doc.href} aria-label={`${doc.verb} ${doc.title}`}>{doc.label} <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       );
+      if (section.id === "start-here") {
+        const doc = section.steps[0][0];
+        return (
+          <section class="home-section" aria-label={section.title}>
+            <article class="start-card kiln-card">
+              <div class="start-main">
+                <span class="kiln-kicker">Read first · {allTerms.length} terms</span>
+                <h3 class="start-title"><span class="kiln-marked"><em>{doc.title}</em><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 92 10, 132 6 S 186 4, 197 7" fill="none" stroke="var(--kiln-accent)" stroke-width="4" stroke-linecap="round"/></svg></span></h3>
+                <p class="doc-intro">{doc.intro}</p>
+                <a class="btn-primary" href={doc.href}>{doc.label} <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="start-terms">
+                <p class="kiln-kicker">The core {coreTerms.length}</p>
+                <ul>
+                  {coreTerms.map((t) => (
+                    <li>
+                      <a class="start-term" href={pageUrl("essentials", `#${t.id}`)}>
+                        <span class="start-term-name">{t.name}</span>
+                        <span class="start-term-analogy" set:html={t.analogyHtml} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </section>
+        );
+      }
       return (
         <section class="home-section" aria-labelledby={section.id}>
           <div class="home-section-head">

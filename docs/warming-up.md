@@ -4,7 +4,7 @@ Step by step: turn on warmup for every new sending mailbox in Instantly, Apollo 
 
 ## How it works
 
-A new mailbox that suddenly sends cold email looks like spam to Gmail and Outlook. [Warm-up](glossary.md#warm-up) builds trust first: the sending tool trades small batches of emails between your mailbox and thousands of others in its network, opens them, replies to some and rescues any that land in spam. Each day the batch gets a little bigger.
+A new mailbox that suddenly sends cold email looks like spam to Gmail and Outlook. [Warm-up](essentials.md#warm-up) builds trust first: the sending tool trades small batches of emails between your mailbox and thousands of others in its network, opens them, replies to some and rescues any that land in spam. Each day the batch gets a little bigger.
 
 These are our settings for every new mailbox:
 

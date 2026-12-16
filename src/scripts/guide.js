@@ -62,7 +62,7 @@ mountDiagrams(content);
 // A link to #section (from search, another guide, a video callout or the table
 // of contents) marks the whole section it lands on: a soft blue wash from the
 // heading down to the next heading of the same level (videos included), then
-// the glossary's hand-drawn "Here it is" arrow pointing at the heading. Both fade.
+// the essentials page's hand-drawn "Here it is" arrow pointing at the heading. Both fade.
 const MARK_MS = 4600;
 // How far the wash reaches past the text column on each side (matches .jump-wash in kiln.css).
 const WASH_BLEED = matchMedia("(max-width: 720px)").matches ? 10 : 18;
