@@ -1,0 +1,60 @@
+---
+// One page per guide at /<name>/, built from docs/<name>.md.
+import Base from "../layouts/Base.astro";
+import { DOCS, guide } from "../lib/content.mjs";
+
+export function getStaticPaths() {
+  return DOCS.filter((slug) => slug !== "glossary").map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const doc = guide(slug);
+---
+<Base title={`${doc.title} · Email infrastructure guide · The Kiln`} description={doc.title} footerHtml={doc.footerHtml}>
+  <!-- Without JavaScript every tool's steps show, so the picker has nothing to do. -->
+  <noscript><style>.tab-picker { display: none; }</style></noscript>
+
+  <header class="hero">
+    <div class="hero-row">
+      <h1 id="title" set:html={doc.titleHtml} />
+      <img class="kiln-doodle" src="/brand/envelope.png" alt="" width="306" height="306">
+    </div>
+    {doc.introHtml && <p class="subtitle" id="intro" set:html={doc.introHtml} />}
+    {slug !== "videos" && <p class="read-time read-time-page">{doc.minutes} min read</p>}
+  </header>
+
+  <div class="doc-layout">
+    <nav class="toc kiln-card" id="toc" aria-label="On this page" hidden={doc.toc.length < 2}>
+      <span class="kiln-kicker">On this page</span>
+      <ol id="toc-list">
+        {doc.toc.map((item) => (
+          <li><a href={`#${item.id}`}>{item.num && <span class="toc-num">{item.num}</span>}{item.text}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <article class="doc-body prose" id="content">
+      <Fragment set:html={doc.bodyHtml} />
+      {doc.pager.length > 0 && (
+        <nav class="pager" aria-label="Guides">
+          {doc.pager.map((p) =>
+            p.href ? (
+              <a class={`pager-card pager-${p.dir}`} href={p.href}>
+                {p.dir === "previous" && <span class="pager-arrow" aria-hidden="true">←</span>}
+                <span class="pager-text"><span class="kiln-kicker">{p.kicker}</span><span class="pager-title">{p.title}</span></span>
+                {p.dir === "next" && <span class="pager-arrow" aria-hidden="true">→</span>}
+              </a>
+            ) : (
+              <div class={`pager-card pager-${p.dir} is-soon`}>
+                <span class="pager-text"><span class="kiln-kicker">{p.kicker}</span><span class="pager-title">{p.title}</span></span>
+              </div>
+            ),
+          )}
+        </nav>
+      )}
+    </article>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/guide.js";
+</script>

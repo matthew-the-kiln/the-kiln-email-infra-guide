@@ -11,12 +11,12 @@ you updated, or that none needed it.
 | --- | --- |
 | Any step, value or limit in a guide | The guide's footer (after the last `---`): the "checked on" date and the vendor pages, if you checked it against them. Don't change the date if you didn't check. |
 | A guide's title or the paragraph under it | Its line in the README's reading list. Previous/Next links in the guides on either side use the title too. |
-| Add, rename or remove a guide | `HOME` in `site/assets/docs.js`, the README's reading list, and the **Previous**/**Next** links in the guides before and after it. If it's a new topic, also add it to the description of the `kiln-email-infra` skill (`~/.claude-work/skills/kiln-email-infra/SKILL.md`). |
+| Add, rename or remove a guide | `HOME` in `src/lib/content.mjs`, the README's reading list, and the **Previous**/**Next** links in the guides before and after it. If it's a new topic, also add it to the description of the `kiln-email-infra` skill (`~/.claude-work/skills/kiln-email-infra/SKILL.md`). |
 | A heading in a guide | Links to it from other docs (`grep -rn "<old-anchor>" docs/`). Anchors are GitHub-style slugs of the heading. |
 | Add or remove a glossary term | The term count in the README ("22 terms"). |
 | A house rule (domains, mailboxes per domain, Workspace account choice, redirects, where replies are answered) | Every guide that states it (`grep -rn` for it), and the `kiln-email-infra` skill. |
-| Something the site does with Markdown (a new callout, tag or convention) in `site/` | The "Writing a guide" table in `CONTRIBUTING.md`. |
-| Files in `site/` or the repo root (added, renamed, removed) | "Repo layout" in `CONTRIBUTING.md`. |
+| Something the site does with Markdown (a new callout, tag or convention) in `src/` | The "Writing a guide" table in `CONTRIBUTING.md`. |
+| Files in `src/`, `public/` or the repo root (added, renamed, removed) | "Repo layout" in `CONTRIBUTING.md`. |
 | How the site runs | `CONTRIBUTING.md` only. The README stays about the guide: nothing on running or editing it. |
 
 ## Writing rules
@@ -29,6 +29,6 @@ you updated, or that none needed it.
 
 ## Check before finishing
 
-Serve the repo root (`python3 -m http.server 8000`) and open the pages you changed. A guide is
-at `/site/doc/?d=<name>`, the glossary at `/site/glossary/`. Check the home page too if a title,
-summary or the guide list changed.
+Run `npm run build`: it fails on a broken doc. Then `npm run dev` and open the pages you
+changed at http://localhost:4321. A guide is at `/<name>/`, the glossary at `/glossary/`.
+Check the home page too if a title, summary or the guide list changed.

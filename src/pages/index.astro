@@ -1,0 +1,111 @@
+---
+// Home page: the guides as cards or numbered steps (with either/or options),
+// then the reference pages. Titles and summaries come from each doc's Markdown.
+import Base from "../layouts/Base.astro";
+import { HOME, docSummary, pageUrl } from "../lib/content.mjs";
+
+const VERB: Record<string, [string, string]> = { glossary: ["Open", "Open the glossary"], videos: ["Watch", "Watch the videos"] };
+
+const card = (slug: string) => {
+  const doc = docSummary(slug);
+  // The cards already sit under "step by step", so drop that opener from summaries.
+  const intro = doc.intro.replace(/^step by step:\s*/i, "");
+  const [verb, label] = VERB[slug] ?? ["Read", "Read the guide"];
+  return {
+    ...doc,
+    intro: intro.charAt(0).toUpperCase() + intro.slice(1),
+    href: pageUrl(slug),
+    verb,
+    label,
+    // Reading time for the guides (the glossary and videos pages aren't read start to finish).
+    showMinutes: !VERB[slug],
+  };
+};
+
+const sections = HOME.map((s) => ({ ...s, steps: s.items.map((options) => options.map(card)) }));
+type Card = ReturnType<typeof card>;
+---
+<Base title="Email infrastructure guide · The Kiln" description="How The Kiln sets up domains, DNS and mailboxes for cold email.">
+  <header class="hero">
+    <div class="hero-row">
+      <h1>The setup behind every <span class="kiln-marked"><em>cold email we send</em><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 92 10, 132 6 S 186 4, 197 7" fill="none" stroke="var(--kiln-accent)" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <img class="kiln-doodle" src="/brand/envelope.png" alt="" width="306" height="306">
+    </div>
+  </header>
+
+  <div class="home-sections" id="doc-list">
+    {sections.map((section) => {
+      const renderCard = (doc: Card) => (
+        <article class="doc-card kiln-card">
+          {(doc.unverified || doc.hasVideo || doc.showMinutes) && (
+            <div class="doc-tags">
+              {doc.unverified && <span class="status status-fail" title="Steps not yet run end to end by the team">Unverified</span>}
+              {doc.hasVideo && <span class="status status-pass">Video</span>}
+              {doc.showMinutes && <span class="read-time">{doc.minutes} min read</span>}
+            </div>
+          )}
+          <h3 class="doc-title">{doc.title}</h3>
+          <p class="doc-intro">{doc.intro}</p>
+          <a class="btn-primary" href={doc.href} aria-label={`${doc.verb} ${doc.title}`}>{doc.label} <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      );
+      return (
+        <section class="home-section" aria-labelledby={section.id}>
+          <div class="home-section-head">
+            <h2 id={section.id}>{section.title}</h2>
+            {section.note && <p class="home-section-note">{section.note}</p>}
+            {section.numbered && (
+              <div class="view-toggle" role="group" aria-label="How to show the guides" hidden>
+                <button type="button" class="view-btn" data-view="cards" aria-pressed="true">Cards</button>
+                <button type="button" class="view-btn" data-view="steps" aria-pressed="false">Step by step</button>
+              </div>
+            )}
+          </div>
+          {section.numbered ? (
+            <>
+              <div class="doc-grid" data-panel="cards">{section.steps.flat().map(renderCard)}</div>
+              <ol class="steps" data-panel="steps" hidden>
+                {section.steps.map((options, i) => (
+                  <li class="step-row">
+                    <span class="step-badge" aria-hidden="true">{i + 1}</span>
+                    <div class={`step-options${options.length > 1 ? " is-choice" : ""}`}>
+                      {options.map((doc, j) => (
+                        <>
+                          {j > 0 && <span class="step-or" aria-hidden="true">or</span>}
+                          {renderCard(doc)}
+                        </>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <div class="doc-grid">{section.steps.flat().map(renderCard)}</div>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<script>
+  // Cards / Step by step switch. Cards is the default (and what shows without
+  // JavaScript); the choice is remembered per browser.
+  const VIEW_KEY = "kiln-home-view";
+  const toggle = document.querySelector<HTMLElement>(".view-toggle");
+  if (toggle) {
+    const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+    const buttons = toggle.querySelectorAll<HTMLButtonElement>(".view-btn");
+    const setView = (view: string, persist: boolean) => {
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== view));
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+      if (persist) try { localStorage.setItem(VIEW_KEY, view); } catch {}
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view!, true)));
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(VIEW_KEY); } catch {}
+    setView(saved === "steps" ? "steps" : "cards", false);
+    toggle.hidden = false;
+  }
+</script>

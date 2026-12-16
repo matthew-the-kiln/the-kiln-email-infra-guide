@@ -1,0 +1,84 @@
+---
+// /glossary/: docs/glossary.md as grouped accordion rows. #spf opens that row.
+import Base from "../layouts/Base.astro";
+import { parseGlossary } from "../lib/content.mjs";
+
+const SIMULATOR_SUMMARY = "Pick a scenario and a DMARC policy, and see how SPF, DKIM and DMARC decide where an email lands.";
+
+const doc = parseGlossary();
+const groups = doc.groups.map((group, i) => ({
+  ...group,
+  rows: [
+    // Site-only extra, not part of glossary.md: filled in by the page script.
+    ...(i === 0
+      ? [{ id: "try-it", name: "Try it", searchText: `Try it ${SIMULATOR_SUMMARY}`, summaryHtml: SIMULATOR_SUMMARY, analogyHtml: null, badge: "Simulator", bodyHtml: '<div class="sim-mount"></div>' }]
+      : []),
+    ...group.terms.map((t) => ({ id: t.id, name: t.name, searchText: `${t.name} ${t.summaryText}`, summaryHtml: t.summaryHtml, analogyHtml: t.analogyHtml, badge: null, bodyHtml: t.bodyHtml })),
+  ],
+}));
+---
+<Base title="Glossary · Email infrastructure guide · The Kiln" description="The words you meet setting up email infrastructure, in plain English." footerHtml={doc.footerHtml}>
+  <!-- Without JavaScript every term shows expanded. -->
+  <noscript><style>.row-body[hidden] { display: block !important; } .row-marker { display: none; }</style></noscript>
+
+  <header class="hero">
+    <div class="hero-row">
+      <h1><span class="kiln-marked"><em id="title">{doc.title}</em><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 92 10, 132 6 S 186 4, 197 7" fill="none" stroke="var(--kiln-accent)" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <img class="kiln-doodle" src="/brand/envelope.png" alt="" width="306" height="306">
+    </div>
+    <p class="subtitle" id="intro">{doc.intro}</p>
+  </header>
+
+  <div class="glossary">
+    <div class="toolbar" hidden>
+      <label class="search" for="glossary-search"><span class="kiln-kicker">Search</span><input type="search" id="glossary-search" placeholder="Try SPF, bounce or record" autocomplete="off"></label>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" data-action="expand">Expand all</button>
+        <button type="button" class="btn" data-action="collapse">Collapse all</button>
+      </div>
+    </div>
+    <p class="result-count" aria-live="polite"></p>
+
+    {groups.map((group) => (
+      <section id={group.id} class="group" aria-labelledby={`${group.id}-label`}>
+        <h2 id={`${group.id}-label`} class="group-label kiln-kicker">{group.name}</h2>
+        <div class="rows">
+          {group.rows.map((row) => {
+            const text = (
+              <span class="row-text">
+                <span class="row-name">{row.name}</span>
+                <span class="row-summary" set:html={row.summaryHtml} />
+                {row.analogyHtml ? (
+                  <span class="chip"><span class="chip-label">Think of it as</span> <Fragment set:html={row.analogyHtml} /></span>
+                ) : row.badge ? (
+                  <span class="chip"><span class="chip-label">{row.badge}</span></span>
+                ) : null}
+              </span>
+            );
+            return (
+              <article id={row.id} class="row kiln-card" data-search={row.searchText}>
+                <h3 class="row-heading">
+                  {row.bodyHtml ? (
+                    <button type="button" id={`${row.id}-button`} class="row-head" aria-expanded="false" aria-controls={`${row.id}-panel`}>
+                      {text}
+                      <span class="row-marker" aria-hidden="true">+</span>
+                    </button>
+                  ) : (
+                    <span class="row-head">{text}</span>
+                  )}
+                </h3>
+                {row.bodyHtml && (
+                  <div id={`${row.id}-panel`} class="row-body prose" role="region" aria-labelledby={`${row.id}-button`} hidden set:html={row.bodyHtml} />
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  import "../scripts/glossary.js";
+</script>

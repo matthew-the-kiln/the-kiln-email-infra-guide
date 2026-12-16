@@ -1,6 +1,6 @@
 // Ctrl+K (Cmd+K on a Mac) search across every doc: titles, headings and the
-// text under them. Loaded by every page; the index is built on first open.
-import { DOCS, createSlugger, docSummary, fetchDoc, lexDoc, pageUrl, plainText } from "./docs.js";
+// text under them. Loaded by every page; the index (/search.json, built from
+// docs/*.md at build time) is fetched the first time search opens.
 
 const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const SHORTCUT = IS_MAC ? "⌘K" : "Ctrl K";
@@ -13,42 +13,11 @@ const el = (tag, className, text) => {
   return node;
 };
 
-// Plain text of a block token, close enough for matching and snippets.
-const tokenText = (t) =>
-  (t.text ?? t.raw ?? "")
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[`*_>#|]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-// One entry per doc (title + intro) and per h2/h3 section. Ids are made the
-// way the pages make them: every h1–h3 counted in order, as on GitHub.
 async function buildIndex() {
-  const entries = [];
-  await Promise.all(
-    DOCS.map(async (slug) => {
-      const source = await fetchDoc(slug);
-      const { title, intro } = docSummary(source);
-      const slugger = createSlugger();
-      entries.push({ slug, docTitle: title, heading: title, href: pageUrl(slug), text: intro, isDoc: true });
-      let current = null;
-      for (const token of lexDoc(source)) {
-        if (token.type === "heading" && token.depth <= 3) {
-          const name = plainText(token.text);
-          const id = slugger(name);
-          if (token.depth === 1) continue;
-          current = { slug, docTitle: title, heading: name.replace(/^Step (\d+):\s*/, "Step $1: "), href: pageUrl(slug, `#${id}`), text: "" };
-          entries.push(current);
-        } else if (current && token.type !== "space" && token.type !== "hr") {
-          if (current.text.length < 4000) current.text += ` ${tokenText(token)}`;
-        }
-      }
-    }),
-  );
-  const order = new Map(DOCS.map((s, i) => [s, i]));
-  return entries
-    .sort((a, b) => order.get(a.slug) - order.get(b.slug))
-    .map((e) => ({ ...e, hay: { heading: e.heading.toLowerCase(), doc: e.docTitle.toLowerCase(), text: e.text.toLowerCase() } }));
+  const res = await fetch("/search.json");
+  if (!res.ok) throw new Error(`search index (${res.status})`);
+  const entries = await res.json();
+  return entries.map((e) => ({ ...e, hay: { heading: e.heading.toLowerCase(), doc: e.docTitle.toLowerCase(), text: e.text.toLowerCase() } }));
 }
 
 function search(index, query) {
@@ -158,7 +127,7 @@ function go(entry) {
   location.href = entry.href;
 }
 
-export async function openSearch() {
+async function openSearch() {
   if (!dialog.isConnected) document.body.append(dialog);
   if (!dialog.open) dialog.showModal();
   input.select();

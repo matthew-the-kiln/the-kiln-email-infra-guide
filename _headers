@@ -1,5 +1,0 @@
-# Cloudflare Pages: serve the Markdown docs as UTF-8 text, so they read cleanly in a browser.
-/docs/*
-  Content-Type: text/markdown; charset=utf-8
-/README.md
-  Content-Type: text/markdown; charset=utf-8
