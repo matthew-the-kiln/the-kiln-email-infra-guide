@@ -3,6 +3,9 @@
 {
   "name": "the-kiln-email-infra-guide",
   "compatibility_date": "2026-12-01",
+  // Keep the public *.workers.dev address and per-branch preview URLs on.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
